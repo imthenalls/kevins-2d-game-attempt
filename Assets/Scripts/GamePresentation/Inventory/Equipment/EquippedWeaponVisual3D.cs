@@ -85,6 +85,7 @@ public class EquippedWeaponVisual3D : MonoBehaviour
 
         float baseYaw = ResolveBaseYaw();
         bool windowOpen = boundAttacker.IsWeaponHitWindowOpen;
+        float sweep = 0f;
 
         if (windowOpen)
         {
@@ -96,20 +97,52 @@ public class EquippedWeaponVisual3D : MonoBehaviour
 
             float duration = Mathf.Max(0.01f, boundAttacker.AttackDuration);
             float normalized = Mathf.Clamp01((Time.time - swingStartedAt) / duration);
-            float sweep = Mathf.Lerp(SweepStart(), SweepEnd(), Smooth(normalized));
-            currentBladeYaw = baseYaw + config.RestYaw + sweep;
-            swingPivot.localRotation = Quaternion.Euler(0f, currentBladeYaw, 0f);
+            sweep = Mathf.Lerp(SweepStart(), SweepEnd(), Smooth(normalized));
+        }
+        else if (wasWindowOpen)
+        {
+            EndArcTrailEmission();
+        }
+
+        // The blade faces the direction the character faces and sweeps around it during a swing.
+        // Its world yaw drives both the orbit position (the pivot) and the in-plane sprite roll, so
+        // pressing "up" points the sword up rather than always the same fixed screen direction.
+        currentBladeYaw = baseYaw + sweep;
+        swingPivot.localRotation = Quaternion.Euler(0f, currentBladeYaw, 0f);
+        ApplyBladeRoll(currentBladeYaw);
+
+        if (windowOpen)
+        {
             PositionArcTrailTip();
             EvaluateHits();
         }
-        else
-        {
-            if (wasWindowOpen)
-                EndArcTrailEmission();
-            swingPivot.localRotation = Quaternion.Euler(0f, baseYaw + config.RestYaw, 0f);
-        }
 
         wasWindowOpen = windowOpen;
+    }
+
+    // Rolls the billboarded sprite so its tip points along the blade's projected world direction.
+    private void ApplyBladeRoll(float bladeYaw)
+    {
+        if (billboard == null)
+            billboard = GetComponent<BillboardSprite>();
+        if (billboard == null)
+            return;
+
+        billboard.SetRoll(config.FaceAngleOffsetDeg - ProjectYawToScreen(bladeYaw));
+    }
+
+    // Angle (degrees, screen plane) of a world XZ direction, measured from screen-right CCW.
+    private static float ProjectYawToScreen(float yawDegrees)
+    {
+        Camera camera = Camera.main;
+        if (camera == null)
+            return yawDegrees;
+
+        float radians = yawDegrees * Mathf.Deg2Rad;
+        Vector3 worldDir = new Vector3(Mathf.Cos(radians), 0f, -Mathf.Sin(radians));
+        float sx = Vector3.Dot(worldDir, camera.transform.right);
+        float sy = Vector3.Dot(worldDir, camera.transform.up);
+        return Mathf.Atan2(sy, sx) * Mathf.Rad2Deg;
     }
 
     // Player: aims where the player last moved. NPC: aims at the player. Otherwise no base yaw.
@@ -235,19 +268,17 @@ public class EquippedWeaponVisual3D : MonoBehaviour
         transform.localScale = new Vector3(scale, scale, 1f);
     }
 
-    // Tilts the blade within the billboard plane so the rest pose reads as a held, down-angled weapon.
+    // Caches the billboard; the sprite roll is recomputed every frame from the facing direction.
     private void ApplySpriteRoll()
     {
         if (billboard == null)
             billboard = GetComponent<BillboardSprite>();
-
-        billboard?.SetRoll(config.SpriteRoll);
     }
 
     private void ResetPose()
     {
         if (swingPivot != null)
-            swingPivot.localRotation = Quaternion.Euler(0f, config.RestYaw, 0f);
+            swingPivot.localRotation = Quaternion.identity;
     }
 
     // Creates the camera-facing motion trail that traces the blade tip during a sweep.
@@ -346,13 +377,18 @@ public class EquippedWeaponVisual3D : MonoBehaviour
         return best;
     }
 
-    // Moves the emitter onto the blade tip for this frame; the trail records the sweep path.
+    // Moves the emitter onto the blade tip for this frame; the trail records the sweep path. The
+    // height is pinned to the swing pivot so the crescent stays a flat arc and never dips into the
+    // ground as the billboarded tip rolls through its circle.
     private void PositionArcTrailTip()
     {
         if (arcTrail == null || arcTrailTransform == null)
             return;
 
-        arcTrailTransform.position = BladeTipWorld();
+        Vector3 tip = BladeTipWorld();
+        if (swingPivot != null)
+            tip.y = swingPivot.position.y;
+        arcTrailTransform.position = tip;
     }
 
     // Clears an older trail and begins recording the current forward sweep.

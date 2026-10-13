@@ -12,7 +12,14 @@ namespace Game.Core
     [Serializable]
     public class WeaponSwing3DConfig
     {
-        /// <summary>Yaw the blade rests at when not swinging (degrees).</summary>
+        /// <summary>
+        /// In-plane calibration (degrees) added when the sprite roll is derived from the facing
+        /// direction. Accounts for the angle the blade art is drawn at so the tip points where the
+        /// character faces. Added after the rigs were authored; existing scenes use this default.
+        /// </summary>
+        public float FaceAngleOffsetDeg = 133f;
+
+        /// <summary>Legacy resting yaw. Retained for serialized scenes; no longer drives the blade.</summary>
         public float RestYaw = 90f;
 
         /// <summary>Yaw the blade starts the sweep at, relative to rest (degrees).</summary>

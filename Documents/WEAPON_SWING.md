@@ -166,12 +166,23 @@ held sprite **and** the swing orbit/reach together, so a bigger blade still swee
 | `BladeLength` | 0.5 | Blade length past the orbit point |
 | `HitRadius` | 0.35 | Sphere sample radius at the blade |
 | `HitConeDegrees` | 75 | Half-angle of the frontal hit cone |
-| `SpriteRoll` | 150 | In-plane tilt of the resting blade |
+| `FaceAngleOffsetDeg` | 133 | In-plane calibration so the tip points the way the character faces |
 
-> `HeldSizeMultiplier`, `SweepMultiplier`, `TrailEnabled` and the trail fields were added after the
-> Town rigs were authored. New serialized fields fall back to their C# defaults, so existing scenes
-> pick up the bigger weapon and wider sweep **without a scene edit**; a rebuilt scene also writes
-> them explicitly.
+> `RestYaw` and `SpriteRoll` are legacy serialized fields retained for existing scenes; the blade's
+> yaw and roll are now derived from the facing direction every frame.
+
+> `HeldSizeMultiplier`, `SweepMultiplier`, `FaceAngleOffsetDeg`, `TrailEnabled` and the trail fields
+> were added after the Town rigs were authored. New serialized fields fall back to their C# defaults,
+> so existing scenes pick up the bigger weapon and wider sweep **without a scene edit**; a rebuilt
+> scene also writes them explicitly.
+
+### Facing
+
+The blade's world yaw is the character's facing yaw (`PlayerController3D.FacingYaw`, or the
+direction toward the player for enemies) plus the swing sweep. That yaw drives **both** the orbit
+position (the `WeaponPivot`) and the billboarded sprite's in-plane roll, so pressing "up" points the
+sword up instead of a fixed screen direction. `FaceAngleOffsetDeg` absorbs the angle the blade art
+is drawn at; adjust it if the tip points slightly off the movement direction.
 
 ### Slash trail
 
@@ -190,3 +201,6 @@ its emitter is moved onto the blade tip each swing frame. Keeping it off the wea
 visual scale keeps `TrailWidth` a true world-unit value, so the sweep reads as a clean crescent
 instead of a filled fan. The tip is the sprite corner farthest from the pivot, so it works for any
 icon orientation.
+
+The emitter's height is pinned to the `WeaponPivot`'s Y, so the crescent stays a flat arc on the
+ground plane and never dips below the floor as the billboarded tip rolls through its circle.
