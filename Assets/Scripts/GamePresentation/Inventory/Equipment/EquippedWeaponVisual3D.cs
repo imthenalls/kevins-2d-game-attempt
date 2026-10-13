@@ -200,7 +200,10 @@ public class EquippedWeaponVisual3D : MonoBehaviour
             player = FindAnyObjectByType<PlayerControllerBase>();
         if (player != null)
         {
-            Vector3 toPlayer = player.transform.position - transform.position;
+            // Aim from the entity, not the weapon visual: the visual is pushed out along the swept
+            // direction, so using its position would corrupt the aim mid-swing.
+            Vector3 origin = swingPivot != null ? swingPivot.position : transform.root.position;
+            Vector3 toPlayer = player.transform.position - origin;
             toPlayer.y = 0f;
             if (toPlayer.sqrMagnitude > 0.0001f)
                 return Mathf.Atan2(-toPlayer.z, toPlayer.x) * Mathf.Rad2Deg;
