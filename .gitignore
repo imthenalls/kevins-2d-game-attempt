@@ -36,3 +36,7 @@ Tools/**/out/
 # Unity Test Runner leaves these behind; never commit them
 Assets/InitTestScene*.unity
 Assets/InitTestScene*.unity.meta
+
+# Editor/tooling screenshots (and their Unity .meta files)
+Assets/LLM/Bridge/Screenshots/*.png
+Assets/LLM/Bridge/Screenshots/*.png.meta
