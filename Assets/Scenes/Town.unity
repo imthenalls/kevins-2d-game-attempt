@@ -16926,12 +16926,21 @@ MonoBehaviour:
     RestYaw: 90
     StartYaw: -85
     EndYaw: 85
+    SweepMultiplier: 2
     OrbitRadius: 0.5
     BladeLength: 0.5
     HitRadius: 0.35
     HitConeDegrees: 75
     WeaponSpriteLength: 0.7
+    HeldSizeMultiplier: 2
     SpriteRoll: 150
+    TrailEnabled: 1
+    TrailR: 1
+    TrailG: 0.9
+    TrailB: 0.55
+    TrailA: 1
+    TrailFadeTime: 0.4
+    TrailWidth: 0.55
   equipmentManager: {fileID: 341516522}
   combatAttacker: {fileID: 341516521}
   weaponRenderer: {fileID: 377651746}
@@ -53581,7 +53590,7 @@ Transform:
   m_GameObject: {fileID: 1370158307}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6, y: 0, z: 5.5}
+  m_LocalPosition: {x: 24.5, y: 0, z: 5.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -55260,12 +55269,21 @@ MonoBehaviour:
     RestYaw: 90
     StartYaw: -85
     EndYaw: 85
+    SweepMultiplier: 2
     OrbitRadius: 0.5
     BladeLength: 0.5
     HitRadius: 0.35
     HitConeDegrees: 75
     WeaponSpriteLength: 0.7
+    HeldSizeMultiplier: 2
     SpriteRoll: 150
+    TrailEnabled: 1
+    TrailR: 1
+    TrailG: 0.9
+    TrailB: 0.55
+    TrailA: 1
+    TrailFadeTime: 0.4
+    TrailWidth: 0.55
   equipmentManager: {fileID: 309290343}
   combatAttacker: {fileID: 309290342}
   weaponRenderer: {fileID: 1434654154}
@@ -63885,12 +63903,21 @@ MonoBehaviour:
     RestYaw: 90
     StartYaw: -85
     EndYaw: 85
+    SweepMultiplier: 2
     OrbitRadius: 0.5
     BladeLength: 0.5
     HitRadius: 0.35
     HitConeDegrees: 75
     WeaponSpriteLength: 0.7
+    HeldSizeMultiplier: 2
     SpriteRoll: 150
+    TrailEnabled: 1
+    TrailR: 1
+    TrailG: 0.9
+    TrailB: 0.55
+    TrailA: 1
+    TrailFadeTime: 0.4
+    TrailWidth: 0.55
   equipmentManager: {fileID: 1358316021}
   combatAttacker: {fileID: 1358316020}
   weaponRenderer: {fileID: 1639714881}
@@ -77095,12 +77122,21 @@ MonoBehaviour:
     RestYaw: 90
     StartYaw: -85
     EndYaw: 85
+    SweepMultiplier: 2
     OrbitRadius: 0.5
     BladeLength: 0.5
     HitRadius: 0.35
     HitConeDegrees: 75
     WeaponSpriteLength: 0.7
+    HeldSizeMultiplier: 2
     SpriteRoll: 150
+    TrailEnabled: 1
+    TrailR: 1
+    TrailG: 0.9
+    TrailB: 0.55
+    TrailA: 1
+    TrailFadeTime: 0.4
+    TrailWidth: 0.55
   equipmentManager: {fileID: 801548789}
   combatAttacker: {fileID: 801548788}
   weaponRenderer: {fileID: 1933658667}
@@ -80235,12 +80271,21 @@ MonoBehaviour:
     RestYaw: 90
     StartYaw: -85
     EndYaw: 85
+    SweepMultiplier: 2
     OrbitRadius: 0.5
     BladeLength: 0.5
     HitRadius: 0.35
     HitConeDegrees: 75
     WeaponSpriteLength: 0.7
+    HeldSizeMultiplier: 2
     SpriteRoll: 150
+    TrailEnabled: 1
+    TrailR: 1
+    TrailG: 0.9
+    TrailB: 0.55
+    TrailA: 1
+    TrailFadeTime: 0.4
+    TrailWidth: 0.55
   equipmentManager: {fileID: 1823179108}
   combatAttacker: {fileID: 1823179107}
   weaponRenderer: {fileID: 2040784612}

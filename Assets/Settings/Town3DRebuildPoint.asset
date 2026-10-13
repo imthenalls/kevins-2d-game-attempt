@@ -1722,7 +1722,7 @@ MonoBehaviour:
       type: Enum
       value: 0
   - path: Buildings/Building_4_4
-    localPosition: {x: 6, y: 0, z: 5.5}
+    localPosition: {x: 24.5, y: 0, z: 5.5}
     localRotation: {x: 0, y: 0, z: 0, w: 1}
     localScale: {x: 1, y: 1, z: 1}
     activeSelf: 1
@@ -27946,6 +27946,10 @@ MonoBehaviour:
       type: Float
       value: 85
     - component: EquippedWeaponVisual3D
+      property: config.SweepMultiplier
+      type: Float
+      value: 2
+    - component: EquippedWeaponVisual3D
       property: config.OrbitRadius
       type: Float
       value: 0.5
@@ -27966,9 +27970,41 @@ MonoBehaviour:
       type: Float
       value: 0.7
     - component: EquippedWeaponVisual3D
+      property: config.HeldSizeMultiplier
+      type: Float
+      value: 2
+    - component: EquippedWeaponVisual3D
       property: config.SpriteRoll
       type: Float
       value: 150
+    - component: EquippedWeaponVisual3D
+      property: config.TrailEnabled
+      type: Boolean
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailR
+      type: Float
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailG
+      type: Float
+      value: 0.9
+    - component: EquippedWeaponVisual3D
+      property: config.TrailB
+      type: Float
+      value: 0.55
+    - component: EquippedWeaponVisual3D
+      property: config.TrailA
+      type: Float
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailFadeTime
+      type: Float
+      value: 0.4
+    - component: EquippedWeaponVisual3D
+      property: config.TrailWidth
+      type: Float
+      value: 0.55
   - path: Town Enemies/Town Bandit 1/NpcVisual
     localPosition: {x: 0, y: 0.7, z: 0}
     localRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -28654,6 +28690,10 @@ MonoBehaviour:
       type: Float
       value: 85
     - component: EquippedWeaponVisual3D
+      property: config.SweepMultiplier
+      type: Float
+      value: 2
+    - component: EquippedWeaponVisual3D
       property: config.OrbitRadius
       type: Float
       value: 0.5
@@ -28674,9 +28714,41 @@ MonoBehaviour:
       type: Float
       value: 0.7
     - component: EquippedWeaponVisual3D
+      property: config.HeldSizeMultiplier
+      type: Float
+      value: 2
+    - component: EquippedWeaponVisual3D
       property: config.SpriteRoll
       type: Float
       value: 150
+    - component: EquippedWeaponVisual3D
+      property: config.TrailEnabled
+      type: Boolean
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailR
+      type: Float
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailG
+      type: Float
+      value: 0.9
+    - component: EquippedWeaponVisual3D
+      property: config.TrailB
+      type: Float
+      value: 0.55
+    - component: EquippedWeaponVisual3D
+      property: config.TrailA
+      type: Float
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailFadeTime
+      type: Float
+      value: 0.4
+    - component: EquippedWeaponVisual3D
+      property: config.TrailWidth
+      type: Float
+      value: 0.55
   - path: Town Enemies/Town Bandit 2/NpcVisual
     localPosition: {x: 0, y: 0.7, z: 0}
     localRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -29334,6 +29406,10 @@ MonoBehaviour:
       type: Float
       value: 85
     - component: EquippedWeaponVisual3D
+      property: config.SweepMultiplier
+      type: Float
+      value: 2
+    - component: EquippedWeaponVisual3D
       property: config.OrbitRadius
       type: Float
       value: 0.5
@@ -29354,9 +29430,41 @@ MonoBehaviour:
       type: Float
       value: 0.7
     - component: EquippedWeaponVisual3D
+      property: config.HeldSizeMultiplier
+      type: Float
+      value: 2
+    - component: EquippedWeaponVisual3D
       property: config.SpriteRoll
       type: Float
       value: 150
+    - component: EquippedWeaponVisual3D
+      property: config.TrailEnabled
+      type: Boolean
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailR
+      type: Float
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailG
+      type: Float
+      value: 0.9
+    - component: EquippedWeaponVisual3D
+      property: config.TrailB
+      type: Float
+      value: 0.55
+    - component: EquippedWeaponVisual3D
+      property: config.TrailA
+      type: Float
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailFadeTime
+      type: Float
+      value: 0.4
+    - component: EquippedWeaponVisual3D
+      property: config.TrailWidth
+      type: Float
+      value: 0.55
   - path: Town Enemies/Town Dasher/NpcVisual
     localPosition: {x: 0, y: 0.7, z: 0}
     localRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -30042,6 +30150,10 @@ MonoBehaviour:
       type: Float
       value: 85
     - component: EquippedWeaponVisual3D
+      property: config.SweepMultiplier
+      type: Float
+      value: 2
+    - component: EquippedWeaponVisual3D
       property: config.OrbitRadius
       type: Float
       value: 0.5
@@ -30062,9 +30174,41 @@ MonoBehaviour:
       type: Float
       value: 0.7
     - component: EquippedWeaponVisual3D
+      property: config.HeldSizeMultiplier
+      type: Float
+      value: 2
+    - component: EquippedWeaponVisual3D
       property: config.SpriteRoll
       type: Float
       value: 150
+    - component: EquippedWeaponVisual3D
+      property: config.TrailEnabled
+      type: Boolean
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailR
+      type: Float
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailG
+      type: Float
+      value: 0.9
+    - component: EquippedWeaponVisual3D
+      property: config.TrailB
+      type: Float
+      value: 0.55
+    - component: EquippedWeaponVisual3D
+      property: config.TrailA
+      type: Float
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailFadeTime
+      type: Float
+      value: 0.4
+    - component: EquippedWeaponVisual3D
+      property: config.TrailWidth
+      type: Float
+      value: 0.55
   - path: Town Enemies/Town Brute/NpcVisual
     localPosition: {x: 0, y: 0.9, z: 0}
     localRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -31382,6 +31526,10 @@ MonoBehaviour:
       type: Float
       value: 85
     - component: EquippedWeaponVisual3D
+      property: config.SweepMultiplier
+      type: Float
+      value: 2
+    - component: EquippedWeaponVisual3D
       property: config.OrbitRadius
       type: Float
       value: 0.5
@@ -31402,9 +31550,41 @@ MonoBehaviour:
       type: Float
       value: 0.7
     - component: EquippedWeaponVisual3D
+      property: config.HeldSizeMultiplier
+      type: Float
+      value: 2
+    - component: EquippedWeaponVisual3D
       property: config.SpriteRoll
       type: Float
       value: 150
+    - component: EquippedWeaponVisual3D
+      property: config.TrailEnabled
+      type: Boolean
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailR
+      type: Float
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailG
+      type: Float
+      value: 0.9
+    - component: EquippedWeaponVisual3D
+      property: config.TrailB
+      type: Float
+      value: 0.55
+    - component: EquippedWeaponVisual3D
+      property: config.TrailA
+      type: Float
+      value: 1
+    - component: EquippedWeaponVisual3D
+      property: config.TrailFadeTime
+      type: Float
+      value: 0.4
+    - component: EquippedWeaponVisual3D
+      property: config.TrailWidth
+      type: Float
+      value: 0.55
   - path: Town Exit Portal
     localPosition: {x: 10.5, y: 0, z: 13.5}
     localRotation: {x: 0, y: 0, z: 0, w: 1}
