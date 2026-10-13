@@ -129,3 +129,55 @@ The blade collider width is derived from the current sprite size, while its base
 Pivot Normalized**. Adjust that grip first if the hitbox appears offset from a new weapon
 sprite. Cooldown is automatically clamped to at least the visual duration for ordinary
 attacks; a correctly timed buffered follow-up can chain at the animation boundary.
+
+---
+
+## 3D isometric swing (`EquippedWeaponVisual3D`)
+
+Planar-isometric scenes (the Town) use `EquippedWeaponVisual3D` instead. The weapon is a
+billboarded sprite on a `WeaponPivot`; while the attack window is open the pivot yaws through a
+horizontal arc and a camera-facing `TrailRenderer` traces the blade tip for a visible slash.
+Hits come from a 3D sphere overlap fed into `WeaponSwingPolicy` — no collider is needed.
+
+### Setup
+
+```
+Entity
+  WeaponPivot            (no component; local Y ~0.35)
+    WeaponVisual         SpriteRenderer + BillboardSprite + EquippedWeaponVisual3D
+```
+
+Assign **Equipment Manager**, **Combat Attacker**, **Weapon Renderer** and **Swing Pivot** on the
+component. The `Town3DSceneBuilder` does this automatically for the player and Town enemies.
+
+### Sizing
+
+`WeaponSpriteLength` normalizes the icon's longest dimension to that many world units (the icon
+canvas is much larger than the held weapon should be). `HeldSizeMultiplier` then scales both the
+held sprite **and** the swing orbit/reach together, so a bigger blade still sweeps the correct arc.
+
+| Field | Default | Purpose |
+|---|---:|---|
+| `WeaponSpriteLength` | 0.7 | Base held length in world units |
+| `HeldSizeMultiplier` | 1.7 | Extra scale on the blade and its orbit/reach |
+| `OrbitRadius` | 0.5 | Distance the blade orbits the character |
+| `BladeLength` | 0.5 | Blade length past the orbit point |
+| `HitRadius` | 0.35 | Sphere sample radius at the blade |
+| `HitConeDegrees` | 75 | Half-angle of the frontal hit cone |
+| `SpriteRoll` | 150 | In-plane tilt of the resting blade |
+
+> `HeldSizeMultiplier`, `TrailEnabled` and the trail fields were added after the Town rigs were
+> authored. New serialized fields fall back to their C# defaults, so existing scenes pick up the
+> bigger weapon **without a scene edit**; a rebuilt scene also writes them explicitly.
+
+### Slash trail
+
+| Field | Default | Purpose |
+|---|---:|---|
+| `TrailEnabled` | true | Draw the slash arc at all |
+| `TrailR/G/B/A` | 1 / 0.85 / 0.45 / 0.85 | Trail colour (warm gold) and alpha |
+| `TrailFadeTime` | 0.22 | Seconds the completed arc lingers and fades |
+| `TrailWidth` | 0.5 | Trail width in world units (scaled by `HeldSizeMultiplier`) |
+
+The trail is created at runtime as a `Sword Swing Trail` child; its width is divided back out by the
+visual's world scale so it stays a fixed world width regardless of the icon's import resolution.

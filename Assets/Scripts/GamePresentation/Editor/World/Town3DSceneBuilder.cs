@@ -814,6 +814,8 @@ public static class Town3DSceneBuilder
         SetObjectField(weapon, "weaponRenderer", renderer);
         SetNestedFloat(weapon, "config", "RestYaw", 90f);
         SetNestedFloat(weapon, "config", "SpriteRoll", 150f);
+        SetNestedFloat(weapon, "config", "HeldSizeMultiplier", 1.7f);
+        SetNestedBool(weapon, "config", "TrailEnabled", true);
     }
 
     private static void BuildTownEnemies()

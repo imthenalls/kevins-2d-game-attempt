@@ -37,9 +37,30 @@ namespace Game.Core
         public float WeaponSpriteLength = 0.7f;
 
         /// <summary>
+        /// Extra scale on the held weapon. Multiplies <see cref="WeaponSpriteLength"/> and the swing
+        /// orbit/reach so a bigger blade still sweeps a matching arc. Added after the original rigs
+        /// were authored, so existing scenes pick up this default without a scene edit.
+        /// </summary>
+        public float HeldSizeMultiplier = 1.7f;
+
+        /// <summary>
         /// In-plane roll (degrees) of the blade sprite in the billboard plane while resting. Tilts the
         /// blade so a down-angled held pose reads clearly; 0 keeps the sprite's authored orientation.
         /// </summary>
         public float SpriteRoll = 150f;
+
+        /// <summary>Draws a camera-facing motion trail behind the blade tip during the sweep.</summary>
+        public bool TrailEnabled = true;
+
+        public float TrailR = 1f;
+        public float TrailG = 0.85f;
+        public float TrailB = 0.45f;
+        public float TrailA = 0.85f;
+
+        /// <summary>Seconds the completed arc lingers and fades after the sweep ends.</summary>
+        public float TrailFadeTime = 0.22f;
+
+        /// <summary>Trail width in world units (scaled by <see cref="HeldSizeMultiplier"/>).</summary>
+        public float TrailWidth = 0.5f;
     }
 }
