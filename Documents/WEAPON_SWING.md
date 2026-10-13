@@ -177,7 +177,10 @@ held sprite **and** the swing orbit/reach together, so a bigger blade still swee
 | `TrailEnabled` | true | Draw the slash arc at all |
 | `TrailR/G/B/A` | 1 / 0.85 / 0.45 / 0.85 | Trail colour (warm gold) and alpha |
 | `TrailFadeTime` | 0.22 | Seconds the completed arc lingers and fades |
-| `TrailWidth` | 0.5 | Trail width in world units (scaled by `HeldSizeMultiplier`) |
+| `TrailWidth` | 0.16 | Trail width in world units (a thin crescent slash) |
 
-The trail is created at runtime as a `Sword Swing Trail` child; its width is divided back out by the
-visual's world scale so it stays a fixed world width regardless of the icon's import resolution.
+The trail is created at runtime as a `Sword Swing Trail` child of the (unscaled) `WeaponPivot`, and
+its emitter is moved onto the blade tip each swing frame. Keeping it off the weapon sprite's tiny
+visual scale keeps `TrailWidth` a true world-unit value, so the sweep reads as a clean crescent
+instead of a filled fan. The tip is the sprite corner farthest from the pivot, so it works for any
+icon orientation.

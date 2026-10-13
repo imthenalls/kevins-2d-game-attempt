@@ -99,6 +99,7 @@ public class EquippedWeaponVisual3D : MonoBehaviour
             float sweep = Mathf.Lerp(config.StartYaw, config.EndYaw, Smooth(normalized));
             currentBladeYaw = baseYaw + config.RestYaw + sweep;
             swingPivot.localRotation = Quaternion.Euler(0f, currentBladeYaw, 0f);
+            PositionArcTrailTip();
             EvaluateHits();
         }
         else
@@ -212,7 +213,7 @@ public class EquippedWeaponVisual3D : MonoBehaviour
         weaponRenderer.sprite = item != null ? item.icon : null;
         weaponRenderer.enabled = weaponRenderer.sprite != null;
         ApplyWeaponScale();
-        RefreshArcTrailTip();
+        ApplyArcTrailSettings();
         if (!weaponRenderer.enabled)
             StopAndClearArcTrail();
     }
@@ -254,23 +255,26 @@ public class EquippedWeaponVisual3D : MonoBehaviour
         if (arcTrail != null)
             return;
 
+        // Parent to the unscaled swing pivot so the trail's width is a true world-unit value; the
+        // emitter is repositioned onto the blade tip each swing frame instead of inheriting the
+        // weapon sprite's tiny visual scale.
         var trailObject = new GameObject("Sword Swing Trail");
         arcTrailTransform = trailObject.transform;
-        arcTrailTransform.SetParent(transform, false);
+        arcTrailTransform.SetParent(swingPivot != null ? swingPivot : transform, false);
 
         arcTrail = trailObject.AddComponent<TrailRenderer>();
         arcTrail.time = config.TrailFadeTime;
-        arcTrail.minVertexDistance = 0.03f;
+        arcTrail.minVertexDistance = 0.02f;
         arcTrail.emitting = false;
         arcTrail.autodestruct = false;
         arcTrail.alignment = LineAlignment.View;
         arcTrail.textureMode = LineTextureMode.Stretch;
-        arcTrail.numCornerVertices = 3;
-        arcTrail.numCapVertices = 2;
+        arcTrail.numCornerVertices = 2;
+        arcTrail.numCapVertices = 0;
         arcTrail.widthCurve = new AnimationCurve(
             new Keyframe(0f, 1f),
-            new Keyframe(0.7f, 0.4f),
-            new Keyframe(1f, 0.05f));
+            new Keyframe(0.6f, 0.7f),
+            new Keyframe(1f, 0.1f));
 
         var trailColor = new Color(config.TrailR, config.TrailG, config.TrailB, config.TrailA);
         var gradient = new Gradient();
@@ -300,34 +304,64 @@ public class EquippedWeaponVisual3D : MonoBehaviour
         arcTrail.enabled = config.TrailEnabled;
     }
 
-    // Places the trail emitter at the blade tip and sizes the strip to the configured world width.
-    private void RefreshArcTrailTip()
+    // Applies the configured trail lifetime and world-unit width (parent pivot has no scaling).
+    private void ApplyArcTrailSettings()
     {
-        if (arcTrail == null || arcTrailTransform == null ||
-            weaponRenderer == null || weaponRenderer.sprite == null)
+        if (arcTrail == null)
             return;
-
-        Bounds bounds = weaponRenderer.sprite.bounds;
-        arcTrailTransform.localPosition = new Vector3(bounds.max.x, bounds.max.y, 0f);
 
         arcTrail.time = config.TrailFadeTime;
         arcTrail.enabled = config.TrailEnabled;
+        arcTrail.widthMultiplier = Mathf.Max(0.01f, config.TrailWidth);
+    }
 
-        // Line/trail width is scaled by the object's world scale, so divide it back out to keep the
-        // visible strip at the configured world width regardless of the icon's import resolution.
-        float parentScale = Mathf.Max(0.0001f, Mathf.Abs(transform.lossyScale.x));
-        float worldWidth = Mathf.Max(0.02f, config.TrailWidth) * HeldScale;
-        arcTrail.widthMultiplier = worldWidth / parentScale;
+    // The blade tip is the sprite corner farthest from the swing pivot, which works for any icon
+    // orientation without hand-tuned pivot data. Returns the emitter origin when unavailable.
+    private Vector3 BladeTipWorld()
+    {
+        if (weaponRenderer == null || weaponRenderer.sprite == null)
+            return swingPivot != null ? swingPivot.position : transform.position;
+
+        Transform weaponTf = weaponRenderer.transform;
+        Vector3 origin = swingPivot != null ? swingPivot.position : weaponTf.position;
+        Bounds bounds = weaponRenderer.sprite.bounds;
+
+        Vector3 best = weaponTf.position;
+        float bestSqr = -1f;
+        for (int corner = 0; corner < 4; corner++)
+        {
+            float x = (corner & 1) == 0 ? bounds.min.x : bounds.max.x;
+            float y = (corner & 2) == 0 ? bounds.min.y : bounds.max.y;
+            Vector3 world = weaponTf.TransformPoint(new Vector3(x, y, 0f));
+            float sqr = (world - origin).sqrMagnitude;
+            if (sqr > bestSqr)
+            {
+                bestSqr = sqr;
+                best = world;
+            }
+        }
+
+        return best;
+    }
+
+    // Moves the emitter onto the blade tip for this frame; the trail records the sweep path.
+    private void PositionArcTrailTip()
+    {
+        if (arcTrail == null || arcTrailTransform == null)
+            return;
+
+        arcTrailTransform.position = BladeTipWorld();
     }
 
     // Clears an older trail and begins recording the current forward sweep.
     private void BeginArcTrail()
     {
-        RefreshArcTrailTip();
+        ApplyArcTrailSettings();
         if (arcTrail == null)
             return;
 
         arcTrail.Clear();
+        PositionArcTrailTip();
         arcTrail.emitting = config.TrailEnabled;
     }
 

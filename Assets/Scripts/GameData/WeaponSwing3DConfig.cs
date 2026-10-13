@@ -60,7 +60,10 @@ namespace Game.Core
         /// <summary>Seconds the completed arc lingers and fades after the sweep ends.</summary>
         public float TrailFadeTime = 0.22f;
 
-        /// <summary>Trail width in world units (scaled by <see cref="HeldSizeMultiplier"/>).</summary>
-        public float TrailWidth = 0.5f;
+        /// <summary>
+        /// Trail width in world units. Kept small so the sweep reads as a thin crescent slash
+        /// rather than a filled fan. Independent of the weapon's own visual scale.
+        /// </summary>
+        public float TrailWidth = 0.16f;
     }
 }
