@@ -42,6 +42,7 @@ public class EquippedWeaponVisual3D : MonoBehaviour
     private bool wasWindowOpen;
     private TrailRenderer arcTrail;
     private Transform arcTrailTransform;
+    private float currentHoldDistance;
 
     private static readonly Collider[] HitBuffer = new Collider[16];
 
@@ -60,7 +61,8 @@ public class EquippedWeaponVisual3D : MonoBehaviour
         if (combatAttacker == null)
             combatAttacker = GetComponentInParent<CombatAttacker>();
 
-        transform.localPosition = new Vector3(config.OrbitRadius * HeldScale, 0f, 0f);
+        currentHoldDistance = (config.WeaponSpriteLength * HeldScale * 0.5f) + config.HoldClearance;
+        transform.localPosition = new Vector3(currentHoldDistance, 0f, 0f);
         billboard = GetComponent<BillboardSprite>();
         ApplySpriteRoll();
         EnsureArcTrail();
@@ -110,6 +112,7 @@ public class EquippedWeaponVisual3D : MonoBehaviour
         currentBladeYaw = baseYaw + sweep;
         swingPivot.localRotation = Quaternion.Euler(0f, currentBladeYaw, 0f);
         ApplyBladeRoll(currentBladeYaw);
+        ApplyHoldDistance(currentBladeYaw);
 
         if (windowOpen)
         {
@@ -143,6 +146,32 @@ public class EquippedWeaponVisual3D : MonoBehaviour
         float sx = Vector3.Dot(worldDir, camera.transform.right);
         float sy = Vector3.Dot(worldDir, camera.transform.up);
         return Mathf.Atan2(sy, sx) * Mathf.Rad2Deg;
+    }
+
+    // Length (0..1) of a world XZ direction's projection onto the camera plane. The isometric
+    // projection foreshortens the up/down axis, so dividing the hold distance by this keeps the
+    // blade a consistent on-screen distance in front of the character whichever way it faces.
+    private static float ProjectedMagnitude(float yawDegrees)
+    {
+        Camera camera = Camera.main;
+        if (camera == null)
+            return 1f;
+
+        float radians = yawDegrees * Mathf.Deg2Rad;
+        Vector3 worldDir = new Vector3(Mathf.Cos(radians), 0f, -Mathf.Sin(radians));
+        float sx = Vector3.Dot(worldDir, camera.transform.right);
+        float sy = Vector3.Dot(worldDir, camera.transform.up);
+        return Mathf.Sqrt((sx * sx) + (sy * sy));
+    }
+
+    // Pushes the blade forward so its near end sits just outside the body, foreshortening-aware.
+    private void ApplyHoldDistance(float bladeYaw)
+    {
+        float spriteHalfLength = config.WeaponSpriteLength * HeldScale * 0.5f;
+        float screenDistance = spriteHalfLength + config.HoldClearance;
+        float projected = Mathf.Clamp(ProjectedMagnitude(bladeYaw), 0.45f, 1f);
+        currentHoldDistance = screenDistance / projected;
+        transform.localPosition = new Vector3(currentHoldDistance, 0f, 0f);
     }
 
     // Player: aims where the player last moved. NPC: aims at the player. Otherwise no base yaw.
@@ -185,7 +214,7 @@ public class EquippedWeaponVisual3D : MonoBehaviour
     private void EvaluateHits()
     {
         Vector3 origin = swingPivot.position;
-        float reach = (config.OrbitRadius + config.BladeLength + config.HitRadius) * HeldScale;
+        float reach = currentHoldDistance + ((config.BladeLength + config.HitRadius) * HeldScale);
 
         int count = Physics.OverlapSphereNonAlloc(
             origin, reach, HitBuffer, ~0, QueryTriggerInteraction.Ignore);

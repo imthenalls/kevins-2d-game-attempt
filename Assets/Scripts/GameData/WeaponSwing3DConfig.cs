@@ -35,8 +35,16 @@ namespace Game.Core
         /// </summary>
         public float SweepMultiplier = 2f;
 
-        /// <summary>Distance from the character the blade orbits at (world units).</summary>
+        /// <summary>Legacy orbit distance. Retained for serialized scenes; the hold is now derived.</summary>
         public float OrbitRadius = 0.5f;
+
+        /// <summary>
+        /// Screen-space gap kept between the character's body and the near end of the held blade, so
+        /// the grip reads in front of the character instead of sticking into it. The hold distance is
+        /// normalized by the facing direction's projection, so the gap is consistent whichever way
+        /// the character faces. Added after the rigs were authored; existing scenes use this default.
+        /// </summary>
+        public float HoldClearance = 0.45f;
 
         /// <summary>Blade length past the orbit point; the hit sample sits at OrbitRadius + BladeLength.</summary>
         public float BladeLength = 0.5f;

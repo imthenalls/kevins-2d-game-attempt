@@ -162,14 +162,15 @@ held sprite **and** the swing orbit/reach together, so a bigger blade still swee
 | `HeldSizeMultiplier` | 2.0 | Extra scale on the blade and its orbit/reach |
 | `StartYaw` / `EndYaw` | -85 / 85 | Authored sweep span, relative to rest |
 | `SweepMultiplier` | 2.0 | Widens the sweep around its midpoint (bigger crescent) |
-| `OrbitRadius` | 0.5 | Distance the blade orbits the character |
-| `BladeLength` | 0.5 | Blade length past the orbit point |
+| `HoldClearance` | 0.45 | On-screen gap kept between the body and the blade's near end |
+| `BladeLength` | 0.5 | Blade length past the hold point |
 | `HitRadius` | 0.35 | Sphere sample radius at the blade |
 | `HitConeDegrees` | 75 | Half-angle of the frontal hit cone |
 | `FaceAngleOffsetDeg` | 133 | In-plane calibration so the tip points the way the character faces |
 
-> `RestYaw` and `SpriteRoll` are legacy serialized fields retained for existing scenes; the blade's
-> yaw and roll are now derived from the facing direction every frame.
+> `RestYaw`, `SpriteRoll` and `OrbitRadius` are legacy serialized fields retained for existing
+> scenes; the blade's yaw, roll and hold distance are now derived from the facing direction each
+> frame.
 
 > `HeldSizeMultiplier`, `SweepMultiplier`, `FaceAngleOffsetDeg`, `TrailEnabled` and the trail fields
 > were added after the Town rigs were authored. New serialized fields fall back to their C# defaults,
@@ -183,6 +184,11 @@ direction toward the player for enemies) plus the swing sweep. That yaw drives *
 position (the `WeaponPivot`) and the billboarded sprite's in-plane roll, so pressing "up" points the
 sword up instead of a fixed screen direction. `FaceAngleOffsetDeg` absorbs the angle the blade art
 is drawn at; adjust it if the tip points slightly off the movement direction.
+
+The hold distance is `(spriteHalfLength + HoldClearance)` divided by the facing direction's
+projected length. The isometric camera foreshortens the up/down axis, so this normalization keeps
+the blade a consistent on-screen distance **in front of** the character in every direction — the
+grip end clears the body instead of sticking through it.
 
 ### Slash trail
 
