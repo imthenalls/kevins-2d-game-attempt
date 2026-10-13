@@ -159,25 +159,31 @@ held sprite **and** the swing orbit/reach together, so a bigger blade still swee
 | Field | Default | Purpose |
 |---|---:|---|
 | `WeaponSpriteLength` | 0.7 | Base held length in world units |
-| `HeldSizeMultiplier` | 1.7 | Extra scale on the blade and its orbit/reach |
+| `HeldSizeMultiplier` | 2.0 | Extra scale on the blade and its orbit/reach |
+| `StartYaw` / `EndYaw` | -85 / 85 | Authored sweep span, relative to rest |
+| `SweepMultiplier` | 2.0 | Widens the sweep around its midpoint (bigger crescent) |
 | `OrbitRadius` | 0.5 | Distance the blade orbits the character |
 | `BladeLength` | 0.5 | Blade length past the orbit point |
 | `HitRadius` | 0.35 | Sphere sample radius at the blade |
 | `HitConeDegrees` | 75 | Half-angle of the frontal hit cone |
 | `SpriteRoll` | 150 | In-plane tilt of the resting blade |
 
-> `HeldSizeMultiplier`, `TrailEnabled` and the trail fields were added after the Town rigs were
-> authored. New serialized fields fall back to their C# defaults, so existing scenes pick up the
-> bigger weapon **without a scene edit**; a rebuilt scene also writes them explicitly.
+> `HeldSizeMultiplier`, `SweepMultiplier`, `TrailEnabled` and the trail fields were added after the
+> Town rigs were authored. New serialized fields fall back to their C# defaults, so existing scenes
+> pick up the bigger weapon and wider sweep **without a scene edit**; a rebuilt scene also writes
+> them explicitly.
 
 ### Slash trail
 
 | Field | Default | Purpose |
 |---|---:|---|
 | `TrailEnabled` | true | Draw the slash arc at all |
-| `TrailR/G/B/A` | 1 / 0.85 / 0.45 / 0.85 | Trail colour (warm gold) and alpha |
-| `TrailFadeTime` | 0.22 | Seconds the completed arc lingers and fades |
-| `TrailWidth` | 0.16 | Trail width in world units (a thin crescent slash) |
+| `TrailR/G/B/A` | 1 / 0.9 / 0.55 / 1 | Trail colour (warm gold) and alpha |
+| `TrailFadeTime` | 0.4 | Seconds the completed arc lingers and fades |
+| `TrailWidth` | 0.55 | Radial thickness of the crescent in world units |
+
+The trail width follows a lens curve — thin at both tips, fattest at the middle of the sweep — so it
+reads as a crescent slash. Widen `SweepMultiplier` and `TrailWidth` together for a bigger, bolder arc.
 
 The trail is created at runtime as a `Sword Swing Trail` child of the (unscaled) `WeaponPivot`, and
 its emitter is moved onto the blade tip each swing frame. Keeping it off the weapon sprite's tiny

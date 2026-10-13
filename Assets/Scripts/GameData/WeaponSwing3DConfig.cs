@@ -21,6 +21,13 @@ namespace Game.Core
         /// <summary>Yaw the blade ends the sweep at, relative to rest (degrees).</summary>
         public float EndYaw = 85f;
 
+        /// <summary>
+        /// Widens the sweep around its midpoint so the blade wraps further around the character
+        /// (a big crescent slash). 1 = the authored Start/End span. Added after the rigs were
+        /// authored, so existing scenes pick up this default without a scene edit.
+        /// </summary>
+        public float SweepMultiplier = 2f;
+
         /// <summary>Distance from the character the blade orbits at (world units).</summary>
         public float OrbitRadius = 0.5f;
 
@@ -41,7 +48,7 @@ namespace Game.Core
         /// orbit/reach so a bigger blade still sweeps a matching arc. Added after the original rigs
         /// were authored, so existing scenes pick up this default without a scene edit.
         /// </summary>
-        public float HeldSizeMultiplier = 1.7f;
+        public float HeldSizeMultiplier = 2f;
 
         /// <summary>
         /// In-plane roll (degrees) of the blade sprite in the billboard plane while resting. Tilts the
@@ -53,17 +60,20 @@ namespace Game.Core
         public bool TrailEnabled = true;
 
         public float TrailR = 1f;
-        public float TrailG = 0.85f;
-        public float TrailB = 0.45f;
-        public float TrailA = 0.85f;
-
-        /// <summary>Seconds the completed arc lingers and fades after the sweep ends.</summary>
-        public float TrailFadeTime = 0.22f;
+        public float TrailG = 0.9f;
+        public float TrailB = 0.55f;
+        public float TrailA = 1f;
 
         /// <summary>
-        /// Trail width in world units. Kept small so the sweep reads as a thin crescent slash
-        /// rather than a filled fan. Independent of the weapon's own visual scale.
+        /// Seconds the completed arc lingers and fades after the sweep ends. Long enough to hold the
+        /// whole wide crescent through the swing.
         /// </summary>
-        public float TrailWidth = 0.16f;
+        public float TrailFadeTime = 0.4f;
+
+        /// <summary>
+        /// Trail width in world units: the radial thickness of the slash crescent. Independent of the
+        /// weapon's own visual scale (the emitter rides a non-scaled pivot).
+        /// </summary>
+        public float TrailWidth = 0.55f;
     }
 }

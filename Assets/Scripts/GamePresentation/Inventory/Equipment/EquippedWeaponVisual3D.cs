@@ -96,7 +96,7 @@ public class EquippedWeaponVisual3D : MonoBehaviour
 
             float duration = Mathf.Max(0.01f, boundAttacker.AttackDuration);
             float normalized = Mathf.Clamp01((Time.time - swingStartedAt) / duration);
-            float sweep = Mathf.Lerp(config.StartYaw, config.EndYaw, Smooth(normalized));
+            float sweep = Mathf.Lerp(SweepStart(), SweepEnd(), Smooth(normalized));
             currentBladeYaw = baseYaw + config.RestYaw + sweep;
             swingPivot.localRotation = Quaternion.Euler(0f, currentBladeYaw, 0f);
             PositionArcTrailTip();
@@ -214,6 +214,7 @@ public class EquippedWeaponVisual3D : MonoBehaviour
         weaponRenderer.enabled = weaponRenderer.sprite != null;
         ApplyWeaponScale();
         ApplyArcTrailSettings();
+        PositionArcTrailTip();
         if (!weaponRenderer.enabled)
             StopAndClearArcTrail();
     }
@@ -271,10 +272,11 @@ public class EquippedWeaponVisual3D : MonoBehaviour
         arcTrail.textureMode = LineTextureMode.Stretch;
         arcTrail.numCornerVertices = 2;
         arcTrail.numCapVertices = 0;
+        // Lens shape: thin at both tips, fattest at the middle of the sweep (a crescent).
         arcTrail.widthCurve = new AnimationCurve(
-            new Keyframe(0f, 1f),
-            new Keyframe(0.6f, 0.7f),
-            new Keyframe(1f, 0.1f));
+            new Keyframe(0f, 0.12f),
+            new Keyframe(0.5f, 1f),
+            new Keyframe(1f, 0.12f));
 
         var trailColor = new Color(config.TrailR, config.TrailG, config.TrailB, config.TrailA);
         var gradient = new Gradient();
@@ -380,6 +382,22 @@ public class EquippedWeaponVisual3D : MonoBehaviour
 
         arcTrail.emitting = false;
         arcTrail.Clear();
+    }
+
+    // Sweep endpoints, widened around their midpoint by SweepMultiplier so the blade wraps further
+    // around the character for a big crescent slash.
+    private float SweepStart()
+    {
+        float mid = (config.StartYaw + config.EndYaw) * 0.5f;
+        float halfSpan = (config.EndYaw - config.StartYaw) * 0.5f * Mathf.Max(0f, config.SweepMultiplier);
+        return mid - halfSpan;
+    }
+
+    private float SweepEnd()
+    {
+        float mid = (config.StartYaw + config.EndYaw) * 0.5f;
+        float halfSpan = (config.EndYaw - config.StartYaw) * 0.5f * Mathf.Max(0f, config.SweepMultiplier);
+        return mid + halfSpan;
     }
 
     private static float Smooth(float value)
