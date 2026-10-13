@@ -43,6 +43,7 @@ public class EquippedWeaponVisual3D : MonoBehaviour
     private TrailRenderer arcTrail;
     private Transform arcTrailTransform;
     private float currentHoldDistance;
+    private float currentSpriteHalfLength;
 
     private static readonly Collider[] HitBuffer = new Collider[16];
 
@@ -167,11 +168,25 @@ public class EquippedWeaponVisual3D : MonoBehaviour
     // Pushes the blade forward so its near end sits just outside the body, foreshortening-aware.
     private void ApplyHoldDistance(float bladeYaw)
     {
-        float spriteHalfLength = config.WeaponSpriteLength * HeldScale * 0.5f;
-        float screenDistance = spriteHalfLength + config.HoldClearance;
+        currentSpriteHalfLength = ResolveSpriteHalfLength();
+        float screenDistance = currentSpriteHalfLength + config.HoldClearance;
         float projected = Mathf.Clamp(ProjectedMagnitude(bladeYaw), 0.45f, 1f);
         currentHoldDistance = screenDistance / projected;
         transform.localPosition = new Vector3(currentHoldDistance, 0f, 0f);
+    }
+
+    // Distance from the sprite's centre to its nearest end. The grip sits at a corner of the art,
+    // so this is the half-diagonal, not half the longest side — using the smaller value left the
+    // hilt overlapping the character.
+    private float ResolveSpriteHalfLength()
+    {
+        if (weaponRenderer != null && weaponRenderer.sprite != null)
+        {
+            float scale = Mathf.Abs(weaponRenderer.transform.lossyScale.x);
+            return weaponRenderer.sprite.bounds.extents.magnitude * scale;
+        }
+
+        return config.WeaponSpriteLength * HeldScale * 0.5f;
     }
 
     // Player: aims where the player last moved. NPC: aims at the player. Otherwise no base yaw.
@@ -214,7 +229,7 @@ public class EquippedWeaponVisual3D : MonoBehaviour
     private void EvaluateHits()
     {
         Vector3 origin = swingPivot.position;
-        float reach = currentHoldDistance + ((config.BladeLength + config.HitRadius) * HeldScale);
+        float reach = currentHoldDistance + currentSpriteHalfLength + (config.HitRadius * HeldScale);
 
         int count = Physics.OverlapSphereNonAlloc(
             origin, reach, HitBuffer, ~0, QueryTriggerInteraction.Ignore);

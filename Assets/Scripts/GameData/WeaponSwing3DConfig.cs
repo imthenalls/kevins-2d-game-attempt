@@ -44,7 +44,7 @@ namespace Game.Core
         /// normalized by the facing direction's projection, so the gap is consistent whichever way
         /// the character faces. Added after the rigs were authored; existing scenes use this default.
         /// </summary>
-        public float HoldClearance = 0.45f;
+        public float HoldClearance = 0.55f;
 
         /// <summary>Blade length past the orbit point; the hit sample sits at OrbitRadius + BladeLength.</summary>
         public float BladeLength = 0.5f;

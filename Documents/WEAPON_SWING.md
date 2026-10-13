@@ -162,7 +162,7 @@ held sprite **and** the swing orbit/reach together, so a bigger blade still swee
 | `HeldSizeMultiplier` | 2.0 | Extra scale on the blade and its orbit/reach |
 | `StartYaw` / `EndYaw` | -85 / 85 | Authored sweep span, relative to rest |
 | `SweepMultiplier` | 2.0 | Widens the sweep around its midpoint (bigger crescent) |
-| `HoldClearance` | 0.45 | On-screen gap kept between the body and the blade's near end |
+| `HoldClearance` | 0.55 | On-screen gap kept between the body and the blade's near end |
 | `BladeLength` | 0.5 | Blade length past the hold point |
 | `HitRadius` | 0.35 | Sphere sample radius at the blade |
 | `HitConeDegrees` | 75 | Half-angle of the frontal hit cone |
@@ -185,10 +185,11 @@ position (the `WeaponPivot`) and the billboarded sprite's in-plane roll, so pres
 sword up instead of a fixed screen direction. `FaceAngleOffsetDeg` absorbs the angle the blade art
 is drawn at; adjust it if the tip points slightly off the movement direction.
 
-The hold distance is `(spriteHalfLength + HoldClearance)` divided by the facing direction's
-projected length. The isometric camera foreshortens the up/down axis, so this normalization keeps
-the blade a consistent on-screen distance **in front of** the character in every direction — the
-grip end clears the body instead of sticking through it.
+The hold distance is `(spriteHalfDiagonal + HoldClearance)` divided by the facing direction's
+projected length. The grip sits at a **corner** of the sprite art, so the near end is half the
+sprite's diagonal away from its centre (not half its longest side). The isometric camera also
+foreshortens the up/down axis, so dividing by the projected length keeps the whole blade — hilt
+included — a consistent on-screen distance **in front of** the character in every direction.
 
 ### Slash trail
 
