@@ -40,3 +40,6 @@ Assets/InitTestScene*.unity.meta
 # Editor/tooling screenshots (and their Unity .meta files)
 Assets/LLM/Bridge/Screenshots/*.png
 Assets/LLM/Bridge/Screenshots/*.png.meta
+
+# Local Unity/tooling setup log
+/setup.log
