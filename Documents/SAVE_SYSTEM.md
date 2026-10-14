@@ -27,6 +27,7 @@ The save system serializes all meaningful game state to a single JSON file on di
 | Active world and remembered world positions | `WorldTravelState` |
 | World A and World B inventories | `InventoryUI` |
 | Per-world avatar ability unlocks | `WorldTravelState` |
+| Inter-town villager visit state (home/current town, journey phase, timers) | `GameSession.TownVisits` |
 
 The save file is written to `Application.persistentDataPath/save.json` (on Windows this is `%APPDATA%\..\LocalLow\<Company>\<Product>\save.json`).
 
@@ -163,6 +164,16 @@ Loading now:
 Older saves (version < 8) migrate by subtracting the saved equipment's bonuses from the saved totals
 to recover the base. Normal gameplay equipping is unchanged — the restore-only path is isolated behind
 the `SetRestoring` flag.
+
+## Inter-Town Villager Visits (version 12)
+
+Version 12 adds `SaveData.townVisits` (one `TownVisitSaveEntry` per registered villager: `npcId`,
+`homeTown`, `currentTown`, `phase`, `destinationTown`, `lastDestinationTown`, `decisionCounter`,
+`secondsRemaining`). It is captured from `TownVisitService.CaptureAll()` — not from scene NPCs — so
+villagers currently in **another town** (which have no scene object in the loaded scene) are still
+saved. Loading restores it in `ApplyLoadedData`, before the saved scene loads, so each town's
+`TownTravelDirector` spawns/hides exactly the villagers Core says are there. See
+[TOWN_NETWORK.md](TOWN_NETWORK.md).
 
 ## Pending Rewards
 

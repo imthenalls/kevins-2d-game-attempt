@@ -56,6 +56,17 @@ public class NpcController : MonoBehaviour, IEntityController, ITradeParticipant
     public NpcBehaviorState BehaviorState => behaviorState;
     public float InteractionRange => config.InteractionRange;
 
+    /// <summary>
+    /// Sets the identity of a runtime-spawned NPC (inter-town visitor copies) before it activates.
+    /// Authored NPCs keep their Inspector values.
+    /// </summary>
+    public void ConfigureIdentity(string id, string display, NpcType type)
+    {
+        npcId = id;
+        displayName = display;
+        npcType = type;
+    }
+
     /// <summary>Detection radius for enemy NPCs. Scaled at runtime by SceneRulesManager.</summary>
     public float AggroRange
     {

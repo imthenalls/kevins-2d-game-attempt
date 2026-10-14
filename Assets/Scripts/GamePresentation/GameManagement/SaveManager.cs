@@ -234,7 +234,7 @@ public class SaveManager : MonoBehaviour
         if (PendingRewardManager.Instance != null)
             data.pendingRewards = PendingRewardManager.Instance.GetSaveData();
 
-        foreach (var npc in FindObjectsByType<NpcController>())
+        foreach (var npc in FindObjectsByType<NpcController>(FindObjectsInactive.Include))
         {
             var entry = new NpcSaveEntry
             {
@@ -310,6 +310,27 @@ public class SaveManager : MonoBehaviour
 
             data.npcStates.Add(entry);
         }
+
+        // Inter-town villager travel (Game.Core.TownVisitService) is Core-owned: capture every
+        // registered villager, including those currently in another town (no scene object here).
+        if (GameSessionHost.Session != null)
+        {
+            foreach (TownVisitSnapshot visit in GameSessionHost.Session.TownVisits.CaptureAll())
+            {
+                data.townVisits.Add(new TownVisitSaveEntry
+                {
+                    npcId = visit.NpcId,
+                    homeTown = visit.HomeTownId,
+                    currentTown = visit.CurrentTownId,
+                    phase = (int)visit.Phase,
+                    destinationTown = visit.DestinationTownId,
+                    lastDestinationTown = visit.LastDestinationTownId,
+                    decisionCounter = visit.DecisionCounter,
+                    secondsRemaining = visit.SecondsRemaining,
+                });
+            }
+        }
+
         // Hotbar
         if (HotbarUI.Model != null)
         {
@@ -374,6 +395,27 @@ public class SaveManager : MonoBehaviour
             foreach (var fe in data.worldFacts)
                 snapshot[fe.key] = DeserializeFact(fe);
             WorldStateManager.Instance.LoadSnapshot(snapshot);
+        }
+
+        // Inter-town villager travel must be in place before the saved scene loads, so the town's
+        // TownTravelDirector spawns/hides exactly the villagers who should be there.
+        if (GameSessionHost.Session != null && data.townVisits != null)
+        {
+            foreach (TownVisitSaveEntry entry in data.townVisits)
+            {
+                if (entry == null || string.IsNullOrWhiteSpace(entry.npcId))
+                    continue;
+
+                GameSessionHost.Session.TownVisits.Apply(new TownVisitSnapshot(
+                    entry.npcId,
+                    entry.homeTown,
+                    (TownVisitPhase)entry.phase,
+                    entry.currentTown,
+                    entry.destinationTown,
+                    entry.lastDestinationTown,
+                    entry.decisionCounter,
+                    entry.secondsRemaining));
+            }
         }
 
         // Restore quest instances (no onEnterActions re-fired)
@@ -486,6 +528,7 @@ public class SaveManager : MonoBehaviour
         data.playerEquipment ??= new();
         data.pendingRewards ??= new();
         data.npcStates ??= new();
+        data.townVisits ??= new();
         data.hotbarSlots ??= new();
         data.marketTransactions ??= new();
         data.wallet ??= new WalletSaveData();
@@ -635,9 +678,10 @@ public class SaveManager : MonoBehaviour
 
         if (data.npcStates != null && data.npcStates.Count > 0)
         {
-            // Build a lookup by npcId for O(1) access
+            // Build a lookup by npcId for O(1) access. Include inactive NPCs: villagers away on an
+            // inter-town visit stay in the scene but are deactivated until they return.
             var npcLookup = new Dictionary<string, NpcController>();
-            foreach (var npc in FindObjectsByType<NpcController>())
+            foreach (var npc in FindObjectsByType<NpcController>(FindObjectsInactive.Include))
                 npcLookup[npc.NpcId] = npc;
 
             foreach (var entry in data.npcStates)

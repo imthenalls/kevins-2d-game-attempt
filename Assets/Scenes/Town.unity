@@ -1134,6 +1134,112 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 26753875}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &32143041
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 32143042}
+  - component: {fileID: 32143044}
+  - component: {fileID: 32143043}
+  m_Layer: 0
+  m_Name: PortalVisual
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &32143042
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 32143041}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 116653212}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &32143043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 32143041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e016fa94a44c23408ba730221f47c67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::BillboardSprite
+  targetCamera: {fileID: 0}
+  rollDegrees: 0
+--- !u!212 &32143044
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 32143041}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 50
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  m_Color: {r: 0.45, g: 1, b: 0.55, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &34725647
 GameObject:
   m_ObjectHideFlags: 0
@@ -3773,6 +3879,7 @@ GameObject:
   - component: {fileID: 92917331}
   - component: {fileID: 92917330}
   - component: {fileID: 92917329}
+  - component: {fileID: 92917337}
   m_Layer: 6
   m_Name: Town NPC 7
   m_TagString: Untagged
@@ -4007,6 +4114,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &92917337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92917327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1471e1d8f9419004b8df812fa238e098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::NpcTownTravel3D
+  homeTownId: Town
+  movementConfig:
+    Weight: 50
+    MoveSpeed: 2
+    StallTimeout: 0.5
+  avoidanceConfig:
+    NeighborSeparation: 0.9
+    NeighborSteerStrength: 1.4
+  recoveryConfig:
+    StallTimeout: 0.75
+    MaxRepaths: 2
+    RetrySeconds: 5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  neighborLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  logDiagnostics: 0
 --- !u!1 &94606314
 GameObject:
   m_ObjectHideFlags: 0
@@ -4682,6 +4820,87 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1308064746}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &116653211
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 116653212}
+  - component: {fileID: 116653214}
+  - component: {fileID: 116653213}
+  m_Layer: 0
+  m_Name: Gate to Harbor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &116653212
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116653211}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.5, y: 0, z: 8.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 32143042}
+  - {fileID: 1321011250}
+  - {fileID: 1757450392}
+  m_Father: {fileID: 1493019382}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &116653213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116653211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c92c159c0603a3e45843b29262533967, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::PortalTrigger3D
+  config:
+    TravelCooldown: 0.2
+    RequiredTag: Player
+  portalId: town_to_harbor
+  destinationScene: Harbor
+  destinationPortalId: harbor_to_town
+  changesWorld: 0
+  destinationWorld: 0
+  requiredUnlockFlag: 
+  requiredKeyId: 
+  exitPoint: {fileID: 1321011250}
+  additionalIncomingSources: []
+--- !u!65 &116653214
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116653211}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.6, y: 2, z: 1.6}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &116677453
 GameObject:
   m_ObjectHideFlags: 0
@@ -12882,6 +13101,7 @@ GameObject:
   - component: {fileID: 304057621}
   - component: {fileID: 304057620}
   - component: {fileID: 304057619}
+  - component: {fileID: 304057625}
   m_Layer: 6
   m_Name: Town NPC 3
   m_TagString: Untagged
@@ -13058,6 +13278,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &304057625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 304057617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1471e1d8f9419004b8df812fa238e098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::NpcTownTravel3D
+  homeTownId: Town
+  movementConfig:
+    Weight: 50
+    MoveSpeed: 2
+    StallTimeout: 0.5
+  avoidanceConfig:
+    NeighborSeparation: 0.9
+    NeighborSteerStrength: 1.4
+  recoveryConfig:
+    StallTimeout: 0.75
+    MaxRepaths: 2
+    RetrySeconds: 5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  neighborLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  logDiagnostics: 0
 --- !u!1 &306510422
 GameObject:
   m_ObjectHideFlags: 0
@@ -16923,11 +17174,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Presentation::EquippedWeaponVisual3D
   config:
+    FaceAngleOffsetDeg: 133
     RestYaw: 90
     StartYaw: -85
     EndYaw: 85
     SweepMultiplier: 2
     OrbitRadius: 0.5
+    HoldClearance: 0.55
     BladeLength: 0.5
     HitRadius: 0.35
     HitConeDegrees: 75
@@ -19666,6 +19919,7 @@ GameObject:
   - component: {fileID: 446346326}
   - component: {fileID: 446346325}
   - component: {fileID: 446346324}
+  - component: {fileID: 446346332}
   m_Layer: 6
   m_Name: Town NPC 10
   m_TagString: Untagged
@@ -19900,6 +20154,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &446346332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446346322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1471e1d8f9419004b8df812fa238e098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::NpcTownTravel3D
+  homeTownId: Town
+  movementConfig:
+    Weight: 50
+    MoveSpeed: 2
+    StallTimeout: 0.5
+  avoidanceConfig:
+    NeighborSeparation: 0.9
+    NeighborSteerStrength: 1.4
+  recoveryConfig:
+    StallTimeout: 0.75
+    MaxRepaths: 2
+    RetrySeconds: 5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  neighborLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  logDiagnostics: 0
 --- !u!1 &456577498
 GameObject:
   m_ObjectHideFlags: 0
@@ -20135,6 +20420,7 @@ GameObject:
   - component: {fileID: 466055815}
   - component: {fileID: 466055814}
   - component: {fileID: 466055813}
+  - component: {fileID: 466055821}
   m_Layer: 6
   m_Name: Town NPC 12
   m_TagString: Untagged
@@ -20369,6 +20655,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &466055821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 466055811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1471e1d8f9419004b8df812fa238e098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::NpcTownTravel3D
+  homeTownId: Town
+  movementConfig:
+    Weight: 50
+    MoveSpeed: 2
+    StallTimeout: 0.5
+  avoidanceConfig:
+    NeighborSeparation: 0.9
+    NeighborSteerStrength: 1.4
+  recoveryConfig:
+    StallTimeout: 0.75
+    MaxRepaths: 2
+    RetrySeconds: 5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  neighborLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  logDiagnostics: 0
 --- !u!1 &468407539
 GameObject:
   m_ObjectHideFlags: 0
@@ -27605,6 +27922,7 @@ GameObject:
   - component: {fileID: 661819998}
   - component: {fileID: 661819997}
   - component: {fileID: 661819996}
+  - component: {fileID: 661820004}
   m_Layer: 6
   m_Name: Town NPC 14
   m_TagString: Untagged
@@ -27839,6 +28157,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &661820004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661819994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1471e1d8f9419004b8df812fa238e098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::NpcTownTravel3D
+  homeTownId: Town
+  movementConfig:
+    Weight: 50
+    MoveSpeed: 2
+    StallTimeout: 0.5
+  avoidanceConfig:
+    NeighborSeparation: 0.9
+    NeighborSteerStrength: 1.4
+  recoveryConfig:
+    StallTimeout: 0.75
+    MaxRepaths: 2
+    RetrySeconds: 5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  neighborLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  logDiagnostics: 0
 --- !u!1 &664866200
 GameObject:
   m_ObjectHideFlags: 0
@@ -35547,6 +35896,7 @@ GameObject:
   - component: {fileID: 861420967}
   - component: {fileID: 861420966}
   - component: {fileID: 861420965}
+  - component: {fileID: 861420973}
   m_Layer: 6
   m_Name: Town NPC 1
   m_TagString: Untagged
@@ -35781,6 +36131,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &861420973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 861420963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1471e1d8f9419004b8df812fa238e098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::NpcTownTravel3D
+  homeTownId: Town
+  movementConfig:
+    Weight: 50
+    MoveSpeed: 2
+    StallTimeout: 0.5
+  avoidanceConfig:
+    NeighborSeparation: 0.9
+    NeighborSteerStrength: 1.4
+  recoveryConfig:
+    StallTimeout: 0.75
+    MaxRepaths: 2
+    RetrySeconds: 5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  neighborLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  logDiagnostics: 0
 --- !u!1 &862761601
 GameObject:
   m_ObjectHideFlags: 0
@@ -39230,6 +39611,7 @@ GameObject:
   - component: {fileID: 971464906}
   - component: {fileID: 971464905}
   - component: {fileID: 971464904}
+  - component: {fileID: 971464912}
   m_Layer: 6
   m_Name: Town NPC 2
   m_TagString: Untagged
@@ -39464,6 +39846,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &971464912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 971464902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1471e1d8f9419004b8df812fa238e098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::NpcTownTravel3D
+  homeTownId: Town
+  movementConfig:
+    Weight: 50
+    MoveSpeed: 2
+    StallTimeout: 0.5
+  avoidanceConfig:
+    NeighborSeparation: 0.9
+    NeighborSteerStrength: 1.4
+  recoveryConfig:
+    StallTimeout: 0.75
+    MaxRepaths: 2
+    RetrySeconds: 5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  neighborLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  logDiagnostics: 0
 --- !u!1 &976907744
 GameObject:
   m_ObjectHideFlags: 0
@@ -40339,6 +40752,96 @@ Transform:
   - {fileID: 34725648}
   m_Father: {fileID: 383038922}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1002901300
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1002901301}
+  - component: {fileID: 1002901303}
+  - component: {fileID: 1002901302}
+  m_Layer: 0
+  m_Name: PortalPad
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1002901301
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002901300}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.06, z: 0}
+  m_LocalScale: {x: 2.2, y: 0.04, z: 2.2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1811778676}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &1002901302
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002901300}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 115d175805125c148b4d5596cda82914, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1002901303
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002901300}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1007096682
 GameObject:
   m_ObjectHideFlags: 0
@@ -45308,6 +45811,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 245278787}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1143758560
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1143758561}
+  m_Layer: 0
+  m_Name: ExitPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1143758561
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1143758560}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1811778676}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1144552617
 GameObject:
   m_ObjectHideFlags: 0
@@ -47489,6 +48023,7 @@ GameObject:
   - component: {fileID: 1193140905}
   - component: {fileID: 1193140904}
   - component: {fileID: 1193140903}
+  - component: {fileID: 1193140911}
   m_Layer: 6
   m_Name: Town NPC 9
   m_TagString: Untagged
@@ -47723,6 +48258,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1193140911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1193140901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1471e1d8f9419004b8df812fa238e098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::NpcTownTravel3D
+  homeTownId: Town
+  movementConfig:
+    Weight: 50
+    MoveSpeed: 2
+    StallTimeout: 0.5
+  avoidanceConfig:
+    NeighborSeparation: 0.9
+    NeighborSteerStrength: 1.4
+  recoveryConfig:
+    StallTimeout: 0.75
+    MaxRepaths: 2
+    RetrySeconds: 5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  neighborLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  logDiagnostics: 0
 --- !u!1 &1195524050
 GameObject:
   m_ObjectHideFlags: 0
@@ -51749,6 +52315,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1317369612}
   m_Mesh: {fileID: 4300000, guid: 3e389670c536b174285de81e9d59d252, type: 2}
+--- !u!1 &1321011249
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1321011250}
+  m_Layer: 0
+  m_Name: ExitPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1321011250
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1321011249}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 116653212}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1322252019
 GameObject:
   m_ObjectHideFlags: 0
@@ -55266,11 +55863,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Presentation::EquippedWeaponVisual3D
   config:
+    FaceAngleOffsetDeg: 133
     RestYaw: 90
     StartYaw: -85
     EndYaw: 85
     SweepMultiplier: 2
     OrbitRadius: 0.5
+    HoldClearance: 0.55
     BladeLength: 0.5
     HitRadius: 0.35
     HitConeDegrees: 75
@@ -57469,6 +58068,39 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1486990357}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1493019381
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1493019382}
+  m_Layer: 0
+  m_Name: Travel Gates
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1493019382
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1493019381}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 116653212}
+  - {fileID: 1811778676}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1507874181
 GameObject:
   m_ObjectHideFlags: 0
@@ -58296,6 +58928,198 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.4, y: 1.8, z: 1.3}
   m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!1 &1530412432
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1530412434}
+  - component: {fileID: 1530412433}
+  m_Layer: 0
+  m_Name: Town Travel Director
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1530412433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1530412432}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04cfcd094de0f5e48b4a8ec9bee461ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::TownTravelDirector
+  townId: Town
+  config:
+    TownIds:
+    - Town
+    - Harbor
+    - Meadow
+    MinIntervalSeconds: 180
+    MaxIntervalSeconds: 360
+    MinVisitSeconds: 30
+    MaxVisitSeconds: 60
+    MaxVisitorsPerTown: 3
+    MaxAwayPerTown: 2
+    BlockedRetrySeconds: 45
+    MinDepartureGapSeconds: 25
+    InitialDelayMinFraction: 0.2
+    GateArrivalRadius: 1.4
+  visitorPrefab: {fileID: 4239761830653006955, guid: cf41eba977e70a54d802476007739af1, type: 3}
+  villagerProfiles:
+  - npcId: town_npc_12
+    displayName: Villager 12
+    dialogueId: town_villager_b
+    homeTownId: Town
+    color: {r: 0.95, g: 0.62, b: 0.2, a: 1}
+  - npcId: town_npc_2
+    displayName: Villager 2
+    dialogueId: key_holder
+    homeTownId: Town
+    color: {r: 0.95, g: 0.62, b: 0.2, a: 1}
+  - npcId: town_npc_6
+    displayName: Villager 6
+    dialogueId: town_villager_b
+    homeTownId: Town
+    color: {r: 0.95, g: 0.62, b: 0.2, a: 1}
+  - npcId: town_npc_4
+    displayName: Villager 4
+    dialogueId: town_villager_b
+    homeTownId: Town
+    color: {r: 0.95, g: 0.62, b: 0.2, a: 1}
+  - npcId: town_npc_13
+    displayName: Villager 13
+    dialogueId: town_villager_a
+    homeTownId: Town
+    color: {r: 0.95, g: 0.62, b: 0.2, a: 1}
+  - npcId: town_npc_3
+    displayName: Villager 3
+    dialogueId: town_villager_a
+    homeTownId: Town
+    color: {r: 0.95, g: 0.62, b: 0.2, a: 1}
+  - npcId: town_npc_8
+    displayName: Villager 8
+    dialogueId: town_villager_b
+    homeTownId: Town
+    color: {r: 0.95, g: 0.62, b: 0.2, a: 1}
+  - npcId: town_npc_14
+    displayName: Villager 14
+    dialogueId: town_villager_b
+    homeTownId: Town
+    color: {r: 0.95, g: 0.62, b: 0.2, a: 1}
+  - npcId: town_npc_5
+    displayName: Villager 5
+    dialogueId: town_villager_a
+    homeTownId: Town
+    color: {r: 0.95, g: 0.62, b: 0.2, a: 1}
+  - npcId: town_npc_9
+    displayName: Villager 9
+    dialogueId: town_villager_a
+    homeTownId: Town
+    color: {r: 0.95, g: 0.62, b: 0.2, a: 1}
+  - npcId: town_npc_10
+    displayName: Villager 10
+    dialogueId: town_villager_b
+    homeTownId: Town
+    color: {r: 0.95, g: 0.62, b: 0.2, a: 1}
+  - npcId: town_npc_7
+    displayName: Villager 7
+    dialogueId: town_villager_a
+    homeTownId: Town
+    color: {r: 0.95, g: 0.62, b: 0.2, a: 1}
+  - npcId: town_npc_1
+    displayName: Villager 1
+    dialogueId: quest_giver
+    homeTownId: Town
+    color: {r: 0.95, g: 0.62, b: 0.2, a: 1}
+  - npcId: town_npc_11
+    displayName: Villager 11
+    dialogueId: town_villager_a
+    homeTownId: Town
+    color: {r: 0.95, g: 0.62, b: 0.2, a: 1}
+  - npcId: harbor_npc_1
+    displayName: Brine
+    dialogueId: town_villager_a
+    homeTownId: Harbor
+    color: {r: 0.3, g: 0.75, b: 0.8, a: 1}
+  - npcId: harbor_npc_2
+    displayName: Coral
+    dialogueId: town_villager_b
+    homeTownId: Harbor
+    color: {r: 0.95, g: 0.45, b: 0.55, a: 1}
+  - npcId: harbor_npc_3
+    displayName: Finn
+    dialogueId: town_villager_a
+    homeTownId: Harbor
+    color: {r: 0.55, g: 0.8, b: 0.95, a: 1}
+  - npcId: harbor_npc_4
+    displayName: Maris
+    dialogueId: town_villager_b
+    homeTownId: Harbor
+    color: {r: 0.3, g: 0.6, b: 0.75, a: 1}
+  - npcId: harbor_npc_5
+    displayName: Tide
+    dialogueId: town_villager_a
+    homeTownId: Harbor
+    color: {r: 0.45, g: 0.85, b: 0.65, a: 1}
+  - npcId: harbor_npc_6
+    displayName: Gull
+    dialogueId: town_villager_b
+    homeTownId: Harbor
+    color: {r: 0.9, g: 0.85, b: 0.6, a: 1}
+  - npcId: meadow_npc_1
+    displayName: Clover
+    dialogueId: town_villager_a
+    homeTownId: Meadow
+    color: {r: 0.55, g: 0.85, b: 0.4, a: 1}
+  - npcId: meadow_npc_2
+    displayName: Barley
+    dialogueId: town_villager_b
+    homeTownId: Meadow
+    color: {r: 0.9, g: 0.78, b: 0.35, a: 1}
+  - npcId: meadow_npc_3
+    displayName: Fern
+    dialogueId: town_villager_a
+    homeTownId: Meadow
+    color: {r: 0.35, g: 0.65, b: 0.3, a: 1}
+  - npcId: meadow_npc_4
+    displayName: Hazel
+    dialogueId: town_villager_b
+    homeTownId: Meadow
+    color: {r: 0.8, g: 0.55, b: 0.3, a: 1}
+  - npcId: meadow_npc_5
+    displayName: Wheat
+    dialogueId: town_villager_a
+    homeTownId: Meadow
+    color: {r: 0.95, g: 0.85, b: 0.45, a: 1}
+  - npcId: meadow_npc_6
+    displayName: Poppy
+    dialogueId: town_villager_b
+    homeTownId: Meadow
+    color: {r: 0.9, g: 0.4, b: 0.35, a: 1}
+--- !u!4 &1530412434
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1530412432}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1532934977
 GameObject:
   m_ObjectHideFlags: 0
@@ -58831,6 +59655,7 @@ GameObject:
   - component: {fileID: 1537082234}
   - component: {fileID: 1537082233}
   - component: {fileID: 1537082232}
+  - component: {fileID: 1537082240}
   m_Layer: 6
   m_Name: Town NPC 4
   m_TagString: Untagged
@@ -59065,6 +59890,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1537082240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537082230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1471e1d8f9419004b8df812fa238e098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::NpcTownTravel3D
+  homeTownId: Town
+  movementConfig:
+    Weight: 50
+    MoveSpeed: 2
+    StallTimeout: 0.5
+  avoidanceConfig:
+    NeighborSeparation: 0.9
+    NeighborSteerStrength: 1.4
+  recoveryConfig:
+    StallTimeout: 0.75
+    MaxRepaths: 2
+    RetrySeconds: 5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  neighborLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  logDiagnostics: 0
 --- !u!1 &1538063656
 GameObject:
   m_ObjectHideFlags: 0
@@ -60090,6 +60946,7 @@ GameObject:
   - component: {fileID: 1558939463}
   - component: {fileID: 1558939462}
   - component: {fileID: 1558939461}
+  - component: {fileID: 1558939469}
   m_Layer: 6
   m_Name: Town NPC 5
   m_TagString: Untagged
@@ -60324,6 +61181,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1558939469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558939459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1471e1d8f9419004b8df812fa238e098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::NpcTownTravel3D
+  homeTownId: Town
+  movementConfig:
+    Weight: 50
+    MoveSpeed: 2
+    StallTimeout: 0.5
+  avoidanceConfig:
+    NeighborSeparation: 0.9
+    NeighborSteerStrength: 1.4
+  recoveryConfig:
+    StallTimeout: 0.75
+    MaxRepaths: 2
+    RetrySeconds: 5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  neighborLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  logDiagnostics: 0
 --- !u!1 &1561959327
 GameObject:
   m_ObjectHideFlags: 0
@@ -61521,6 +62409,112 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1581327699}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1583492936
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1583492937}
+  - component: {fileID: 1583492939}
+  - component: {fileID: 1583492938}
+  m_Layer: 0
+  m_Name: PortalVisual
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1583492937
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583492936}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1811778676}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1583492938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583492936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e016fa94a44c23408ba730221f47c67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::BillboardSprite
+  targetCamera: {fileID: 0}
+  rollDegrees: 0
+--- !u!212 &1583492939
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583492936}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 50
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  m_Color: {r: 0.35, g: 0.65, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &1585840285
 GameObject:
   m_ObjectHideFlags: 0
@@ -63102,6 +64096,7 @@ GameObject:
   - component: {fileID: 1626146801}
   - component: {fileID: 1626146800}
   - component: {fileID: 1626146799}
+  - component: {fileID: 1626146807}
   m_Layer: 6
   m_Name: Town NPC 13
   m_TagString: Untagged
@@ -63336,6 +64331,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1626146807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1626146797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1471e1d8f9419004b8df812fa238e098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::NpcTownTravel3D
+  homeTownId: Town
+  movementConfig:
+    Weight: 50
+    MoveSpeed: 2
+    StallTimeout: 0.5
+  avoidanceConfig:
+    NeighborSeparation: 0.9
+    NeighborSteerStrength: 1.4
+  recoveryConfig:
+    StallTimeout: 0.75
+    MaxRepaths: 2
+    RetrySeconds: 5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  neighborLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  logDiagnostics: 0
 --- !u!1 &1632837531
 GameObject:
   m_ObjectHideFlags: 0
@@ -63900,11 +64926,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Presentation::EquippedWeaponVisual3D
   config:
+    FaceAngleOffsetDeg: 133
     RestYaw: 90
     StartYaw: -85
     EndYaw: 85
     SweepMultiplier: 2
     OrbitRadius: 0.5
+    HoldClearance: 0.55
     BladeLength: 0.5
     HitRadius: 0.35
     HitConeDegrees: 75
@@ -65988,6 +67016,7 @@ GameObject:
   - component: {fileID: 1684228540}
   - component: {fileID: 1684228539}
   - component: {fileID: 1684228538}
+  - component: {fileID: 1684228546}
   m_Layer: 6
   m_Name: Town NPC 11
   m_TagString: Untagged
@@ -66222,6 +67251,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1684228546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684228536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1471e1d8f9419004b8df812fa238e098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::NpcTownTravel3D
+  homeTownId: Town
+  movementConfig:
+    Weight: 50
+    MoveSpeed: 2
+    StallTimeout: 0.5
+  avoidanceConfig:
+    NeighborSeparation: 0.9
+    NeighborSteerStrength: 1.4
+  recoveryConfig:
+    StallTimeout: 0.75
+    MaxRepaths: 2
+    RetrySeconds: 5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  neighborLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  logDiagnostics: 0
 --- !u!1 &1684549778
 GameObject:
   m_ObjectHideFlags: 0
@@ -69540,6 +70600,96 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Presentation::SchoolRoomMarker
   roomId: boys_lockers
+--- !u!1 &1757450391
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1757450392}
+  - component: {fileID: 1757450394}
+  - component: {fileID: 1757450393}
+  m_Layer: 0
+  m_Name: PortalPad
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1757450392
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1757450391}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.06, z: 0}
+  m_LocalScale: {x: 2.2, y: 0.04, z: 2.2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 116653212}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &1757450393
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1757450391}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 0a8ef7d210c233e4e870b03b7eda28a6, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1757450394
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1757450391}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1759280363
 GameObject:
   m_ObjectHideFlags: 0
@@ -71796,6 +72946,87 @@ Transform:
   - {fileID: 1762158702}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1811778675
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1811778676}
+  - component: {fileID: 1811778678}
+  - component: {fileID: 1811778677}
+  m_Layer: 0
+  m_Name: Gate to Meadow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1811778676
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811778675}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 14.5, y: 0, z: 8.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1583492937}
+  - {fileID: 1143758561}
+  - {fileID: 1002901301}
+  m_Father: {fileID: 1493019382}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1811778677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811778675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c92c159c0603a3e45843b29262533967, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::PortalTrigger3D
+  config:
+    TravelCooldown: 0.2
+    RequiredTag: Player
+  portalId: town_to_meadow
+  destinationScene: Meadow
+  destinationPortalId: meadow_to_town
+  changesWorld: 0
+  destinationWorld: 0
+  requiredUnlockFlag: 
+  requiredKeyId: 
+  exitPoint: {fileID: 1143758561}
+  additionalIncomingSources: []
+--- !u!65 &1811778678
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811778675}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.6, y: 2, z: 1.6}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &1813468127
 GameObject:
   m_ObjectHideFlags: 0
@@ -76286,6 +77517,7 @@ GameObject:
   - component: {fileID: 1918566962}
   - component: {fileID: 1918566961}
   - component: {fileID: 1918566960}
+  - component: {fileID: 1918566968}
   m_Layer: 6
   m_Name: Town NPC 6
   m_TagString: Untagged
@@ -76520,6 +77752,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1918566968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918566958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1471e1d8f9419004b8df812fa238e098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::NpcTownTravel3D
+  homeTownId: Town
+  movementConfig:
+    Weight: 50
+    MoveSpeed: 2
+    StallTimeout: 0.5
+  avoidanceConfig:
+    NeighborSeparation: 0.9
+    NeighborSteerStrength: 1.4
+  recoveryConfig:
+    StallTimeout: 0.75
+    MaxRepaths: 2
+    RetrySeconds: 5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  neighborLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  logDiagnostics: 0
 --- !u!1 &1919501668
 GameObject:
   m_ObjectHideFlags: 0
@@ -77119,11 +78382,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Presentation::EquippedWeaponVisual3D
   config:
+    FaceAngleOffsetDeg: 133
     RestYaw: 90
     StartYaw: -85
     EndYaw: 85
     SweepMultiplier: 2
     OrbitRadius: 0.5
+    HoldClearance: 0.55
     BladeLength: 0.5
     HitRadius: 0.35
     HitConeDegrees: 75
@@ -80268,11 +81533,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Presentation::EquippedWeaponVisual3D
   config:
+    FaceAngleOffsetDeg: 133
     RestYaw: 90
     StartYaw: -85
     EndYaw: 85
     SweepMultiplier: 2
     OrbitRadius: 0.5
+    HoldClearance: 0.55
     BladeLength: 0.5
     HitRadius: 0.35
     HitConeDegrees: 75
@@ -82607,6 +83874,7 @@ GameObject:
   - component: {fileID: 2116220122}
   - component: {fileID: 2116220121}
   - component: {fileID: 2116220120}
+  - component: {fileID: 2116220128}
   m_Layer: 6
   m_Name: Town NPC 8
   m_TagString: Untagged
@@ -82841,6 +84109,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &2116220128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2116220118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1471e1d8f9419004b8df812fa238e098, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Presentation::NpcTownTravel3D
+  homeTownId: Town
+  movementConfig:
+    Weight: 50
+    MoveSpeed: 2
+    StallTimeout: 0.5
+  avoidanceConfig:
+    NeighborSeparation: 0.9
+    NeighborSteerStrength: 1.4
+  recoveryConfig:
+    StallTimeout: 0.75
+    MaxRepaths: 2
+    RetrySeconds: 5
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  neighborLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  logDiagnostics: 0
 --- !u!1 &2116816815
 GameObject:
   m_ObjectHideFlags: 0
@@ -83953,3 +85252,5 @@ SceneRoots:
   - {fileID: 1587905424}
   - {fileID: 812757176}
   - {fileID: 376480849}
+  - {fileID: 1493019382}
+  - {fileID: 1530412434}

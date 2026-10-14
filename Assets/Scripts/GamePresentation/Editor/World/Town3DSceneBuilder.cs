@@ -465,7 +465,7 @@ public static class Town3DSceneBuilder
 
     // A flat coloured pad under a 3D portal, just above the room floor, so co-located foyer portals
     // read as distinct destinations even though PortalTrigger3D owns and recolours the sprite.
-    private static void BuildPortalFloorPad(Transform portal, string materialName, Color color)
+    internal static void BuildPortalFloorPad(Transform portal, string materialName, Color color)
     {
         var pad = GameObject.CreatePrimitive(PrimitiveType.Cube);
         pad.name = "PortalPad";
@@ -526,7 +526,7 @@ public static class Town3DSceneBuilder
     }
 
     // Builds enclosing walls around an arbitrary cell set, merging collinear edges into single boxes.
-    private static void BuildRoomWalls(Transform parent, HashSet<Vector2Int> cells, int layer, Material material)
+    internal static void BuildRoomWalls(Transform parent, HashSet<Vector2Int> cells, int layer, Material material)
     {
         var north = new Dictionary<int, List<int>>();
         var south = new Dictionary<int, List<int>>();
@@ -637,7 +637,7 @@ public static class Town3DSceneBuilder
             new Vector3(GridW + 2f, WallHeight, 1f));
     }
 
-    private static void AddWall(Transform parent, int layer, Material material, Vector3 position, Vector3 scale)
+    internal static void AddWall(Transform parent, int layer, Material material, Vector3 position, Vector3 scale)
     {
         GameObject wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
         wall.name = "Wall";
@@ -784,7 +784,7 @@ public static class Town3DSceneBuilder
     }
 
     // Adds the equipment, attacker and billboarded 3D weapon rig shared by the player and enemies.
-    private static void AddWeaponRig(GameObject entity, bool usePlayerInput, int damage, float range, float duration, float cooldown)
+    internal static void AddWeaponRig(GameObject entity, bool usePlayerInput, int damage, float range, float duration, float cooldown)
     {
         var equipment = entity.AddComponent<EquipmentManager>();
         SetNestedString(equipment, "config", "StartingWeaponItemId", "iron_sword");
@@ -1089,7 +1089,7 @@ public static class Town3DSceneBuilder
     private static Vector3 CellToWorld(int cx, int cy) =>
         new Vector3((cx + 0.5f) * CellSize, 0f, (cy + 0.5f) * CellSize);
 
-    private static void CreateCellMesh(string name, HashSet<Vector2Int> cells, float height, Material material, Transform parent = null)
+    internal static void CreateCellMesh(string name, HashSet<Vector2Int> cells, float height, Material material, Transform parent = null)
     {
         var vertices = new List<Vector3>(cells.Count * 4);
         var triangles = new List<int>(cells.Count * 6);
@@ -1126,7 +1126,7 @@ public static class Town3DSceneBuilder
         AssetDatabase.CreateAsset(mesh, meshPath);
     }
 
-    private static Material EnsureMaterial(string name, Color color, bool unlit)
+    internal static Material EnsureMaterial(string name, Color color, bool unlit)
     {
         string path = MaterialsDir + "/" + name + ".mat";
         var existing = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -1157,49 +1157,49 @@ public static class Town3DSceneBuilder
         }
     }
 
-    private static void ConfigurePlaceholderLighting()
+    internal static void ConfigurePlaceholderLighting()
     {
         RenderSettings.skybox = null;
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
         RenderSettings.ambientLight = new Color(0.42f, 0.45f, 0.50f);
     }
 
-    private static void SetObjectField(Object target, string field, Object value)
+    internal static void SetObjectField(Object target, string field, Object value)
     {
         var so = new SerializedObject(target);
         SerializedProperty p = so.FindProperty(field);
         if (p != null) { p.objectReferenceValue = value; so.ApplyModifiedPropertiesWithoutUndo(); }
     }
 
-    private static void SetStringField(Object target, string field, string value)
+    internal static void SetStringField(Object target, string field, string value)
     {
         var so = new SerializedObject(target);
         SerializedProperty p = so.FindProperty(field);
         if (p != null) { p.stringValue = value; so.ApplyModifiedPropertiesWithoutUndo(); }
     }
 
-    private static void SetIntField(Object target, string field, int value)
+    internal static void SetIntField(Object target, string field, int value)
     {
         var so = new SerializedObject(target);
         SerializedProperty p = so.FindProperty(field);
         if (p != null) { p.intValue = value; so.ApplyModifiedPropertiesWithoutUndo(); }
     }
 
-    private static void SetBoolField(Object target, string field, bool value)
+    internal static void SetBoolField(Object target, string field, bool value)
     {
         var so = new SerializedObject(target);
         SerializedProperty p = so.FindProperty(field);
         if (p != null) { p.boolValue = value; so.ApplyModifiedPropertiesWithoutUndo(); }
     }
 
-    private static void SetFloatField(Object target, string field, float value)
+    internal static void SetFloatField(Object target, string field, float value)
     {
         var so = new SerializedObject(target);
         SerializedProperty p = so.FindProperty(field);
         if (p != null) { p.floatValue = value; so.ApplyModifiedPropertiesWithoutUndo(); }
     }
 
-    private static void SetColorField(Object target, string field, Color value)
+    internal static void SetColorField(Object target, string field, Color value)
     {
         var so = new SerializedObject(target);
         SerializedProperty p = so.FindProperty(field);
@@ -1207,7 +1207,7 @@ public static class Town3DSceneBuilder
     }
 
     // LayerMask serializes as a struct (serializedVersion 2, m_Bits), so intValue does not stick.
-    private static void SetLayerMaskField(Object target, string field, int mask)
+    internal static void SetLayerMaskField(Object target, string field, int mask)
     {
         var fieldInfo = target.GetType().GetField(
             field,
@@ -1218,7 +1218,7 @@ public static class Town3DSceneBuilder
         UnityEditor.EditorUtility.SetDirty(target);
     }
 
-    private static void SetNestedFloat(Object target, string parentField, string childField, float value)
+    internal static void SetNestedFloat(Object target, string parentField, string childField, float value)
     {
         var so = new SerializedObject(target);
         SerializedProperty p = so.FindProperty(parentField);
@@ -1227,7 +1227,7 @@ public static class Town3DSceneBuilder
         if (q != null) { q.floatValue = value; so.ApplyModifiedPropertiesWithoutUndo(); }
     }
 
-    private static void SetNestedInt(Object target, string parentField, string childField, int value)
+    internal static void SetNestedInt(Object target, string parentField, string childField, int value)
     {
         var so = new SerializedObject(target);
         SerializedProperty p = so.FindProperty(parentField);
@@ -1236,7 +1236,7 @@ public static class Town3DSceneBuilder
         if (q != null) { q.intValue = value; so.ApplyModifiedPropertiesWithoutUndo(); }
     }
 
-    private static void SetNestedBool(Object target, string parentField, string childField, bool value)
+    internal static void SetNestedBool(Object target, string parentField, string childField, bool value)
     {
         var so = new SerializedObject(target);
         SerializedProperty p = so.FindProperty(parentField);
@@ -1245,7 +1245,7 @@ public static class Town3DSceneBuilder
         if (q != null) { q.boolValue = value; so.ApplyModifiedPropertiesWithoutUndo(); }
     }
 
-    private static void SetNestedString(Object target, string parentField, string childField, string value)
+    internal static void SetNestedString(Object target, string parentField, string childField, string value)
     {
         var so = new SerializedObject(target);
         SerializedProperty p = so.FindProperty(parentField);
@@ -1254,14 +1254,14 @@ public static class Town3DSceneBuilder
         if (q != null) { q.stringValue = value; so.ApplyModifiedPropertiesWithoutUndo(); }
     }
 
-    private static void SetEnumField(Object target, string field, int value)
+    internal static void SetEnumField(Object target, string field, int value)
     {
         var so = new SerializedObject(target);
         SerializedProperty p = so.FindProperty(field);
         if (p != null) { p.enumValueIndex = value; so.ApplyModifiedPropertiesWithoutUndo(); }
     }
 
-    private static void AddToBuildSettings(string scenePath)
+    internal static void AddToBuildSettings(string scenePath)
     {
         var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
         foreach (EditorBuildSettingsScene entry in scenes)

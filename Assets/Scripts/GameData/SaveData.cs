@@ -40,13 +40,14 @@ namespace Game.Core
         // Version 9 adds per-NPC remembered locked gates (NpcMemory).
         // Version 10 adds the per-NPC starting-inventory initialization flag (NpcInventoryDatabase).
         // Version 11 adds cumulative player gameplay statistics (CharacterStatisticsModel).
+        // Version 12 adds inter-town villager visit state (home, current location, journey phase).
         // Missing fields deserialize as 0, so pre-unification saves are version 0.
 
         /// <summary>
         /// The save format version this build writes and the newest it can load. Bump it here and
         /// update the history comment above; SaveManager reads it so the two never drift apart.
         /// </summary>
-        public const int CurrentVersion = 11;
+        public const int CurrentVersion = 12;
 
         public int saveVersion;
 
@@ -116,6 +117,11 @@ namespace Game.Core
         // ── NPC / Enemy state ─────────────────────────────────────────────────────
         // One entry per NPC in the current scene. Keyed by NpcController.NpcId.
         public List<NpcSaveEntry> npcStates = new();
+
+        // ── Inter-town villager travel (v12) ──────────────────────────────────────
+        // One entry per registered villager, including those currently in another town (which have
+        // no scene object in the loaded scene and therefore no npcStates entry).
+        public List<TownVisitSaveEntry> townVisits = new();
 
         // ── Hotbar ────────────────────────────────────────────────────────────────
         // Assigned item per slot index (only non-empty slots stored).
@@ -232,5 +238,24 @@ public class WorldPositionSaveEntry
     {
         public int    slotIndex;
         public string itemId;
+    }
+
+    /// <summary>
+    /// Persisted inter-town travel state for one villager (Game.Core.TownVisitState). Carries the
+    /// home town, current location, and any active journey so loading a town puts villagers in the
+    /// right place without duplicates.
+    /// Unity setup: none; SaveManager captures and restores these entries.
+    /// </summary>
+    [Serializable]
+    public class TownVisitSaveEntry
+    {
+        public string npcId;
+        public string homeTown;
+        public string currentTown;
+        public int    phase;
+        public string destinationTown;
+        public string lastDestinationTown;
+        public int    decisionCounter;
+        public float  secondsRemaining;
     }
 }

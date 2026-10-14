@@ -60,6 +60,7 @@ Full documentation for each system lives in the `Documents/` folder. Read the re
 | [Documents/AI_MODEL_WORKFLOW.md](Documents/AI_MODEL_WORKFLOW.md) | Choose DeepSeek, GLM, or Codex for implementation and review; includes the recommended prompt and verification workflow |
 | [Documents/NPC_STRESS_TEST.md](Documents/NPC_STRESS_TEST.md) | Disposable 25/50/100-NPC wandering + pathfinding performance harness (Tools > Stress) and its results |
 | [Documents/TOWN_SCENE.md](Documents/TOWN_SCENE.md) | Placeholder town scene built from coloured tiles: roads, solid buildings with a single passable entrance, park, and the tilemap-build gotcha |
+| [Documents/TOWN_NETWORK.md](Documents/TOWN_NETWORK.md) | Three-town network: Harbor/Meadow generation, direct portals, inter-town villager visits, tuning, unloaded-town and save behavior |
 | [Documents/TOWN_REBUILD_POINT.md](Documents/TOWN_REBUILD_POINT.md) | Persist hand edits to the generated Town scene across rebuilds: snapshot with "Set Rebuild Point" and re-apply after the builder regenerates |
 | [Documents/GAME_BOOTSTRAP.md](Documents/GAME_BOOTSTRAP.md) | Persistent `Game Systems` layer (session, save, portals, quests, world state) created before any scene; what a scene still needs |
 | [Documents/SCENE_CHECKLIST.md](Documents/SCENE_CHECKLIST.md) | Every scene's required content, what the boot layer supplies (follow camera, EventSystem, shared inventory canvas), and the guards that enforce it |

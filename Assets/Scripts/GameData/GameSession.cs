@@ -9,8 +9,8 @@ namespace Game.Core
     ///
     /// Runtime API: Npcs (repository), NpcStates (command service), the NPC schedule
     /// repository/service (NpcScheduleRepo / NpcSchedules), the NPC knowledge
-    /// repository/service (NpcMemoryRepo / NpcMemories), and the starting-inventory initialization
-    /// service (NpcInventories).
+    /// repository/service (NpcMemoryRepo / NpcMemories), the starting-inventory initialization
+    /// service (NpcInventories), and the inter-town visit service (TownVisitRepo / TownVisits).
     /// </summary>
     public sealed class GameSession
     {
@@ -21,6 +21,14 @@ namespace Game.Core
         public NpcMemoryRepository NpcMemoryRepo { get; }
         public NpcMemoryService NpcMemories { get; }
         public NpcInventoryInitializationService NpcInventories { get; }
+
+        /// <summary>
+        /// Authoritative inter-town villager travel state (home/current town, journey phase, visit
+        /// timers), keyed by a stable npcId. Lives for the whole session so villagers remain in the
+        /// right town across scene loads and are saved via SaveData.townVisits.
+        /// </summary>
+        public TownVisitRepository TownVisitRepo { get; }
+        public TownVisitService TownVisits { get; }
 
         /// <summary>
         /// Authoritative world-travel state: active world, per-world remembered positions,
@@ -63,6 +71,8 @@ namespace Game.Core
             NpcMemoryRepo = new NpcMemoryRepository();
             NpcMemories = new NpcMemoryService(NpcMemoryRepo);
             NpcInventories = new NpcInventoryInitializationService();
+            TownVisitRepo = new TownVisitRepository();
+            TownVisits = new TownVisitService(TownVisitRepo);
             WorldTravel = new WorldTravelModel();
             PendingRewards = new PendingRewardLedger();
             Statistics = new CharacterStatisticsRepository();

@@ -19,7 +19,9 @@ if (-not (Test-Path $Unity)) { throw "Unity CLI not found: $Unity" }
 $scenes = @(
     "Assets/Scenes/Overworld.unity",
     "Assets/Scenes/WorldB.unity",
-    "Assets/Scenes/Town.unity"
+    "Assets/Scenes/Town.unity",
+    "Assets/Scenes/Harbor.unity",
+    "Assets/Scenes/Meadow.unity"
 )
 
 $failures = @()

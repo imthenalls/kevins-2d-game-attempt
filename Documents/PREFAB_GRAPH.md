@@ -166,6 +166,25 @@ flowchart TB
         end
     end
 
+    subgraph ROW5[" "]
+        subgraph THREETOWN["Three-Town Network (Town / Harbor / Meadow)"]
+            direction TB
+            TTD["TownTravelDirector\nper-town scene director\ntownId + TownVisitConfig"]
+            NTT["NpcTownTravel3D\nwalks to the gate, reports arrival,\nrepositions returning residents"]
+            VIS["TownVisitor prefab (saved inactive)\nNpcController + NpcDialogue + NpcStateView\nNpcWander3D + NpcPathfinder3D + NpcTownTravel3D"]
+            TVS["Game.Core TownVisitService + TownVisitState\nauthoritative home/current town + phase + timers\nGameSession.TownVisits / SaveData.townVisits (v12)"]
+            GATE["Gate portals (PortalTrigger3D)\ntown_to_harbor / harbor_to_town / town_to_meadow / ..."]
+            VP["VillagerProfile list\nnpcId + name + dialogue + colour"]
+            TTD -->|ticks| TVS
+            TTD -->|spawns / despawns| VIS
+            TTD -->|resolves| GATE
+            TTD -->|configures the copy from| VP
+            NTT -->|reports arrival / departure| TVS
+            TVS -->|phase drives| NTT
+            VIS -->|carries| NTT
+        end
+    end
+
     CA_P -->|ReceiveHit| CR_E
     CA_E -->|ReceiveHit| CR_P
     PI -->|triggers| ND
@@ -176,4 +195,5 @@ flowchart TB
     style ROW2 fill:none,stroke:none
     style ROW3 fill:none,stroke:none
     style ROW4 fill:none,stroke:none
+    style ROW5 fill:none,stroke:none
 ```

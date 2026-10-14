@@ -29,6 +29,8 @@ namespace Game.Tests
             "Assets/Scenes/Overworld.unity",
             "Assets/Scenes/WorldB.unity",
             "Assets/Scenes/Town.unity",
+            "Assets/Scenes/Harbor.unity",
+            "Assets/Scenes/Meadow.unity",
         };
 
         [UnityTest]

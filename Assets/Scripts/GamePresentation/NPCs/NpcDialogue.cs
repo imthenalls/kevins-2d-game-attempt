@@ -51,6 +51,17 @@ public class NpcDialogue : MonoBehaviour
     public string SpeakerName => npcController != null ? npcController.DisplayName : gameObject.name;
     public string DialogueId => dialogueId;
 
+    /// <summary>
+    /// Sets the dialogue id of a runtime-spawned NPC (inter-town visitor copies) before it
+    /// activates, and clears the resolved graph so it re-resolves on first use.
+    /// </summary>
+    public void SetDialogueId(string id)
+    {
+        dialogueId = id;
+        activeGraph = null;
+        nodeLookup.Clear();
+    }
+
     private void Awake()
     {
         npcController = GetComponent<NpcController>();

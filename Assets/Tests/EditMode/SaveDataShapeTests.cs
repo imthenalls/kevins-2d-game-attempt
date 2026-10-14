@@ -24,11 +24,11 @@ namespace Game.Tests
         }
 
         [Test]
-        public void Current_Save_Version_Is_Eleven()
+        public void Current_Save_Version_Is_Twelve()
         {
-            // Version 11 adds cumulative player gameplay statistics. New saves are written with this
+            // Version 12 adds inter-town villager visit state. New saves are written with this
             // version and the loader accepts anything at or below it.
-            Assert.AreEqual(11, SaveData.CurrentVersion);
+            Assert.AreEqual(12, SaveData.CurrentVersion);
         }
 
         [Test]
@@ -57,6 +57,7 @@ namespace Game.Tests
             Assert.IsNotNull(data.playerKeys);
             Assert.IsNotNull(data.playerEquipment);
             Assert.IsNotNull(data.npcStates);
+            Assert.IsNotNull(data.townVisits);
             Assert.IsNotNull(data.hotbarSlots);
         }
 
